@@ -70,15 +70,19 @@ section{padding:140px 0}
 .logos i{width:36px;height:36px;border-radius:8px;display:grid;place-items:center;font:700 15px Geist;font-style:normal}
 .logos.in div{opacity:1;transform:none}
 /* why me */
-.why{height:300vh;position:relative;background:#f6f6f4}
-.why-stick{position:sticky;top:0;height:100vh;display:grid;place-items:center;overflow:hidden;background-image:linear-gradient(#0000000a 1px,transparent 1px),linear-gradient(90deg,#0000000a 1px,transparent 1px);background-size:40px 40px}
-.why-card{position:absolute;background:#0d0d0d;color:#fff;padding:80px 65px;display:flex;flex-direction:column;justify-content:space-between;z-index:2;will-change:width,height}
-.why-card h2{font-size:44px;line-height:1}
+.why{height:calc(100vh + 1250px);position:relative;background:#f7f7f5}
+.why-stick{position:sticky;top:0;height:100vh;overflow:hidden}
+.why-grid{position:absolute;inset:0;background-image:linear-gradient(rgba(18,17,13,.05) 1px,transparent 1px),linear-gradient(90deg,rgba(18,17,13,.05) 1px,transparent 1px);background-size:24px 24px;-webkit-mask:radial-gradient(50% 55% at 50% 45%,#000 20%,transparent 75%);mask:radial-gradient(50% 55% at 50% 45%,#000 20%,transparent 75%)}
+.why-box{position:absolute;left:50%;top:calc(50% - 311px);width:382px;height:560px;margin-left:-191px}
+.why-bg{position:absolute;inset:0;background:#0b0b0b;transform-origin:50% 50%;will-change:transform}
+.why-card{position:absolute;inset:0;z-index:1;color:#fff;padding:36px 32px;display:flex;flex-direction:column;justify-content:space-between}
+.why-card h2{font-size:44px;line-height:1.05;margin-top:14px}
 .why-foot{display:flex;justify-content:space-between;align-items:end;gap:20px}
-.why-foot .sig{font-size:26px;margin:0}.why-foot p{font-size:12px;color:#bbb;text-align:right;max-width:130px}
-.st{position:absolute;opacity:0;transition:opacity .6s}.st.show{opacity:1}
-.st b{font-family:var(--serif);font-weight:400;font-size:62px;letter-spacing:-.03em;display:block}
-.st .mono{font-size:9px;max-width:190px;display:block}
+.why-foot .sig{font-size:28px;margin:0}.why-foot p{font-size:14px;line-height:1.4;color:#bbb;text-align:right;max-width:160px}
+.st{position:absolute;opacity:0;will-change:transform,opacity}
+.st.l{right:calc(100% + 24px);text-align:right;width:230px}.st.r{left:calc(100% + 24px);width:230px}
+.st b{font-family:var(--serif);font-weight:400;font-size:80px;line-height:80px;letter-spacing:-3.2px;display:block;white-space:nowrap}
+.st span{font-family:var(--mono);font-size:11px;letter-spacing:1.54px;color:#5c5c59;text-transform:uppercase;display:block;margin-top:10px;line-height:1.4}
 /* how */
 .how-h{display:flex;align-items:center;gap:30px}.how-h::after{content:"";flex:1;height:1px;background:var(--l)}
 .svc{display:grid;grid-template-columns:1fr 1fr;gap:60px;padding:60px 0;border-bottom:1px solid var(--l)}
@@ -157,13 +161,17 @@ footer{padding:120px 0 30px}
 </div></section>
 
 <div class="why" id="why"><div class="why-stick">
- <div class="st" style="left:calc(50% - 330px);top:15%;text-align:right"><b data-n="20">0</b><span class="mono">Brands and projects I have worked with</span></div>
- <div class="st" style="left:calc(50% - 370px);top:36%;text-align:right"><b data-n="500" data-s="K+">0</b><span class="mono">Total views on my videos</span></div>
- <div class="st" style="left:calc(50% + 190px);top:55%"><b data-n="10" data-s="K+">0</b><span class="mono">Followers</span></div>
- <div class="st" style="left:calc(50% + 195px);top:74%"><b data-n="100" data-s="+">0</b><span class="mono">Videos posted since 2025</span></div>
- <div class="why-card" id="whyCard">
-  <div><span class="mono tag" style="color:#ccc">Why me</span><h2 class="serif" style="margin-top:14px">Videos that make<br>products click</h2></div>
-  <div class="why-foot"><div><div class="sig">Huu</div><span class="mono" style="font-size:8px;color:#999">@huudesign</span></div><p>Every video starts with the product, gets explained in plain words, and ships ready for the feed.</p></div>
+ <div class="why-grid"></div>
+ <div class="why-box">
+  <div class="st l" style="top:0"><b data-n="20">0</b><span>Brands and projects I have worked with</span></div>
+  <div class="st l" style="top:170px"><b data-n="500" data-s="K+">0</b><span>Total views on my videos</span></div>
+  <div class="st r" style="top:310px"><b data-n="10" data-s="K+" data-d="1">0</b><span>Followers</span></div>
+  <div class="st r" style="top:470px"><b data-n="100" data-s="+">0</b><span>Videos posted since 2025</span></div>
+  <div class="why-bg" id="whyBg"></div>
+  <div class="why-card">
+   <div><span class="mono tag" style="color:#ccc">Why me</span><h2 class="serif">Videos that make<br>products click</h2></div>
+   <div class="why-foot"><div><div class="sig">Huu</div><span class="mono" style="font-size:9px;color:#999">@huudesign</span></div><p>Every video starts with the product, gets explained in plain words, and ships ready for the feed.</p></div>
+  </div>
  </div>
 </div></div>
 
@@ -226,13 +234,13 @@ faq.onclick=e=>{const b=e.target.closest('button');if(b)b.parentElement.classLis
 const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.15});
 document.querySelectorAll('.words,.rv,.logos').forEach(el=>io.observe(el));
 // count
-const count=el=>{if(el.done)return;el.done=1;const n=+el.dataset.n,s=el.dataset.s||'';let t0;const f=t=>{t0??=t;const p=Math.min((t-t0)/1400,1);el.textContent=(n<50&&s?((n*(1-Math.pow(1-p,3))).toFixed(1)):Math.round(n*(1-Math.pow(1-p,3))))+s;p<1&&requestAnimationFrame(f)};requestAnimationFrame(f)};
+const count=el=>{if(el.done)return;el.done=1;const n=+el.dataset.n,s=el.dataset.s||'',d=+(el.dataset.d||0);let t0;const f=t=>{t0??=t;const p=Math.min((t-t0)/1200,1),v=n*(1-Math.pow(1-p,3));el.textContent=(d?v.toFixed(d):Math.round(v))+s;p<1&&requestAnimationFrame(f)};requestAnimationFrame(f)};
 // scroll fx
 let lastY=0;const hdr=document.querySelector('header');
 const onS=()=>{const y=scrollY;hdr.style.transform=y>lastY&&y>200?'translateY(-110%)':'none';lastY=y;
- const w=document.getElementById('why'),r=w.getBoundingClientRect(),p=Math.min(Math.max(-r.top/(r.height-innerHeight),0),1),k=Math.min(p/.45,1),e=1-Math.pow(1-k,3);
- whyCard.style.width=(innerWidth+(390-innerWidth)*e)+'px';whyCard.style.height=(innerHeight+(570-innerHeight)*e)+'px';
- document.querySelectorAll('.st').forEach((s,i)=>{if(p>.4+i*.07){s.classList.add('show');count(s.querySelector('b'))}else s.classList.remove('show')});
+ const w=document.getElementById('why'),r=w.getBoundingClientRect(),p=Math.min(Math.max(-r.top/(r.height-innerHeight),0),1),cl=x=>Math.min(Math.max(x,0),1),ez=x=>1-Math.pow(1-x,3);
+ whyBg.style.transform=`scale(${10-9*ez(cl((p-0.05)/0.15))})`;
+ document.querySelectorAll('.st').forEach((s,i)=>{const t=ez(cl((p-(0.22+i*0.1))/0.07)),dir=s.classList.contains('l')?-1:1;s.style.opacity=t;s.style.transform=`translate(${dir*200*(1-t)}px,${200*(1-t)}px)`;if(t>0.5)count(s.querySelector('b'))});
  const b=document.getElementById('about').getBoundingClientRect();bbg.style.transform=`translateY(${b.top*-.12}px)`;};
 addEventListener('scroll',onS,{passive:true});addEventListener('resize',onS);onS();
 </script>
