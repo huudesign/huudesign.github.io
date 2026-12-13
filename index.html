@@ -198,7 +198,7 @@ footer{padding:120px 0 30px}
 
 <script>
 // cards ring
-window.RING_VIDEOS=[1,2,3,4,5,6,7,8].map(i=>'v/t'+i+'.mp4');
+window.RING_VIDEOS=[1,2,3,4,5,6,7,8].map(i=>'v/t'+i+'.mp4?2');
 const ring=document.getElementById('ring'),N=16,R=723.2,VIDS=window.RING_VIDEOS||[];
 const tiles=[];for(let i=0;i<N;i++){const c=document.createElement('div');c.className='card';const v=VIDS[i%Math.max(VIDS.length,1)];if(v)c.innerHTML=`<video src="${v}" muted loop playsinline autoplay preload="metadata"></video>`;else c.style.background=`hsl(0 0% ${70+(i%4)*7}%)`;c.style.transform=`rotateY(${i*360/N}deg) translateZ(-${R}px)`;ring.appendChild(c);tiles.push(c)}
 let ang=0,lt=performance.now(),vel=-0.00336,drag=false,px=0,lastMove=0;const BASE=-0.00336,hero=document.querySelector('.hero');
