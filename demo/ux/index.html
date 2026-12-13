@@ -27,7 +27,7 @@ background:radial-gradient(40% 35% at 30% 25%,#7d6a3a,transparent 70%),radial-gr
 .land svg{position:absolute;inset:0;width:100%;height:100%}
 .side3{position:absolute;left:0;right:0;bottom:0;height:46px;background:linear-gradient(#2a2017,#16110c);transform-origin:bottom;transform:rotateX(-90deg)}
 .side4{position:absolute;top:0;bottom:0;right:0;width:46px;background:linear-gradient(90deg,#1e1711,#0e0b08);transform-origin:right;transform:rotateY(90deg)}
-.pin{position:absolute;transform-style:preserve-3d;transform:translate(-50%,-50%) rotateZ(34deg) rotateX(-90deg) translateY(-30px);transform-origin:50% 100%}
+#gl{position:absolute;inset:0;width:100%;height:100%}.pin{position:absolute;left:0;top:0;transform:translate(-50%,-100%);z-index:5}.pin:after{content:"";display:block;width:2px;height:26px;margin:0 auto;background:linear-gradient(#fff,transparent)}
 .pin b{display:block;padding:6px 11px;border-radius:14px;font-size:12px;font-weight:700;background:rgba(40,34,30,.7);color:#eee;border:1px solid rgba(255,255,255,.2);backdrop-filter:blur(6px);transition:.4s}
 .pin.on b{background:#fff;color:#111;transform:scale(1.15)}
 .volc{position:absolute;left:20%;top:16%;width:70px;height:70px;border-radius:50%;background:radial-gradient(#ff7a2a 0 12%,#5a3a26 14%,#3a2b20 60%,transparent 70%)}
@@ -46,7 +46,7 @@ background:#1b1b1d;border:1px solid rgba(255,255,255,.08);box-shadow:0 40px 80px
 .mc{flex:1;border-radius:10px;overflow:hidden;background:#232225;font-size:11px;transition:.5s}
 .mc .ph{height:80px}.mc p{padding:8px 10px}
 .mc.big{flex:1.3}.mc.big .ph{height:110px}
-body.m .scene{opacity:0}body.m .scene .board{transform:rotateX(0) rotateZ(0) scale(.6)}
+body.m .scene{opacity:0}
 body.m .map{opacity:1;transform:none}
 .cur{position:fixed;width:18px;height:18px;z-index:30;pointer-events:none;transition:left 1.1s cubic-bezier(.5,0,.2,1),top 1.1s cubic-bezier(.5,0,.2,1)}
 </style></head><body>
@@ -55,16 +55,10 @@ body.m .map{opacity:1;transform:none}
 <div class="me"><span>🔔</span><div class="av"><span>HT</span>Huu Tran ⌄</div></div></div>
 <div class="side"><i class="on">⌂</i><i>◎</i><i>▭</i><i>△</i><i>♡</i><i>☺</i></div>
 
-<div class="scene"><div class="board">
-<div class="land"><div class="volc"></div><svg viewBox="0 0 560 420"><path d="M120 -10 C160 90 110 150 190 210 S330 260 300 330 S380 400 420 440" stroke="#9cc8e0" stroke-width="22" fill="none" opacity=".75"/><path d="M120 -10 C160 90 110 150 190 210 S330 260 300 330 S380 400 420 440" stroke="#e6f4fb" stroke-width="6" fill="none" opacity=".6"/></svg></div>
-<div class="side3"></div><div class="side4"></div>
-<div class="pin" style="left:28%;top:36%"><b>$694</b></div>
-<div class="pin" style="left:18%;top:72%"><b>$681</b></div>
-<div class="pin" style="left:62%;top:60%"><b>$876</b></div>
-</div>
+<div class="scene"><canvas id="gl"></canvas>
+<div class="pin"><b>$694</b></div><div class="pin"><b>$681</b></div><div class="pin"><b>$876</b></div>
 <div class="card" id="card"><div class="ph" id="cph"></div><div class="tx"><div><b id="cn">Volcano Ridge Cabin</b><small>▭ 1 bed</small><em id="cp">$876 <small style="display:inline">USD night</small></em></div><b>★ <span id="cr">4.8</span></b></div></div>
 </div>
-
 <div class="map"><svg viewBox="0 0 760 400"><g fill="none" stroke="#555" stroke-width="1">
 <path d="M0 80 C120 40 220 120 380 70 S640 40 760 90"/><path d="M0 140 C140 100 260 170 400 130 S650 100 760 150"/><path d="M0 200 C150 170 270 230 420 190 S660 170 760 210"/><path d="M60 0 C90 90 40 180 120 260"/><path d="M520 0 C480 110 560 200 500 300"/><circle cx="300" cy="110" r="40"/><circle cx="300" cy="110" r="70"/><circle cx="620" cy="80" r="30"/><circle cx="620" cy="80" r="55"/></g></svg>
 <span class="mp" style="left:8%;top:11%">$694</span><span class="mp" style="left:24%;top:14%">$681</span><span class="mp" style="left:47%;top:18%">$876</span><span class="mp" style="left:72%;top:13%">$812</span><span class="mp" style="left:22%;top:34%">$638</span><span class="mp" style="left:52%;top:36%">$745</span><span class="mp" style="left:78%;top:32%">$702</span>
@@ -72,11 +66,53 @@ body.m .map{opacity:1;transform:none}
 </div>
 <div class="btm" id="btn">✕ Close view</div>
 <svg class="cur" id="cur" viewBox="0 0 18 18"><path d="M2 1 L2 15 L6 11 L9 17 L11 16 L8 10 L14 10 Z" fill="#fff" stroke="#000" stroke-width="1"/></svg>
-<script>
+<script type="importmap">{"imports":{"three":"https://unpkg.com/three@0.160.0/build/three.module.js"}}</script>
+<script type="module">
+import * as T from 'three';
+const cv=document.getElementById('gl'),ren=new T.WebGLRenderer({canvas:cv,antialias:true,alpha:true});ren.setPixelRatio(Math.min(2,devicePixelRatio));
+const sc=new T.Scene(),cam=new T.PerspectiveCamera(32,1,.1,100);
+function rs(){ren.setSize(innerWidth,innerHeight,false);cam.aspect=innerWidth/innerHeight;cam.updateProjectionMatrix()}rs();addEventListener('resize',rs);
+// noise
+function h2(x,y){const s=Math.sin(x*127.1+y*311.7)*43758.5453;return s-Math.floor(s)}
+function vn(x,y){const i=Math.floor(x),j=Math.floor(y),f=x-i,g=y-j,u=f*f*(3-2*f),v=g*g*(3-2*g);return (h2(i,j)*(1-u)+h2(i+1,j)*u)*(1-v)+(h2(i,j+1)*(1-u)+h2(i+1,j+1)*u)*v}
+function fbm(x,y){let a=0,m=.5;for(let k=0;k<5;k++){a+=m*vn(x,y);x*=2.03;y*=2.03;m*=.5}return a}
+const W=10,D=7,river=z=>-.6+Math.sin(z*.9)*1.6+Math.sin(z*2.1)*.35, VX=-2.6,VZ=-1.6;
+function H(x,z){let h=Math.pow(fbm(x*.35+3,z*.35+7),2.2)*2.6;
+ const r=Math.hypot(x-VX,z-VZ);h+=Math.max(0,1.9-r*.95)*1.1; if(r<.35)h-=(.35-r)*1.6;
+ const dr=Math.abs(x-river(z));h*=T.MathUtils.smoothstep(dr,.15,1.1)*.9+.1;if(dr<.28)h=Math.min(h,.04);
+ const e=Math.min(W/2-Math.abs(x),D/2-Math.abs(z));h*=T.MathUtils.smoothstep(e,0,.6);return h+.08}
+const g=new T.PlaneGeometry(W,D,220,154);g.rotateX(-Math.PI/2);const p=g.attributes.position,col=[];const c=new T.Color();
+for(let i=0;i<p.count;i++){const x=p.getX(i),z=p.getZ(i),h=H(x,z);p.setY(i,h);const r=Math.hypot(x-VX,z-VZ),dr=Math.abs(x-river(z)),n=fbm(x*2,z*2);
+ if(dr<.3&&h<.15)c.set(0xbfe3f0).lerp(new T.Color(0x4f8fb0),dr/.3);
+ else if(r<.4)c.set(0xff6a20);
+ else if(h>1.7)c.set(0x6e6660).lerp(new T.Color(0x3b342f),n);
+ else if(h>.9)c.set(0x6d6a3a).lerp(new T.Color(0x4a3a2a),(h-.9)/.8);
+ else c.set(0x5d7a2c).lerp(new T.Color(0x8a8c3e),n*.9);
+ col.push(c.r,c.g,c.b)}
+g.setAttribute('color',new T.Float32BufferAttribute(col,3));g.computeVertexNormals();
+const land=new T.Mesh(g,new T.MeshStandardMaterial({vertexColors:true,roughness:.95}));sc.add(land);
+const slab=new T.Mesh(new T.BoxGeometry(W,.9,D),new T.MeshStandardMaterial({color:0x2a2017,roughness:1}));slab.position.y=-.37;sc.add(slab);
+const glow=new T.PointLight(0xff5a1a,6,3);glow.position.set(VX,H(VX,VZ)+.4,VZ);sc.add(glow);
+sc.add(new T.HemisphereLight(0xd8c8b0,0x2a1d12,1.1));const sun=new T.DirectionalLight(0xffd6a8,2.4);sun.position.set(-6,7,4);sc.add(sun);
+// smoke
+const sm=[],stx=(()=>{const k=document.createElement('canvas');k.width=k.height=64;const x=k.getContext('2d'),gr=x.createRadialGradient(32,32,0,32,32,32);gr.addColorStop(0,'rgba(230,225,220,.55)');gr.addColorStop(1,'rgba(230,225,220,0)');x.fillStyle=gr;x.fillRect(0,0,64,64);return new T.CanvasTexture(k)})();
+for(let i=0;i<14;i++){const s=new T.Sprite(new T.SpriteMaterial({map:stx,transparent:true,depthWrite:false}));s.userData.t=i/14;sc.add(s);sm.push(s)}
+const spots=[[-1.2,-2.1],[-2.8,1.7],[1.6,.9]].map(([x,z])=>new T.Vector3(x,H(x,z)+.05,z));
+const pins=[...document.querySelectorAll('.pin')];window.PINS=pins;
+let yaw=-.6,ty=-.6,dist=12.5,td=12.5,tgt=new T.Vector3(),tt=new T.Vector3();
+window.FOCUS=i=>{if(i<0){tt.set(0,0,0);td=12.5;ty=-.6}else{tt.copy(spots[i]).multiplyScalar(.5);td=9.5;ty=-.6+(i-1)*.35}};
+const clk=new T.Clock(),v=new T.Vector3();
+ren.setAnimationLoop(()=>{const t=clk.getElapsedTime();yaw+=(ty-yaw)*.03;dist+=(td-dist)*.03;tgt.lerp(tt,.03);
+ const a=yaw+Math.sin(t*.15)*.08;cam.position.set(tgt.x+Math.sin(a)*dist,tgt.y+dist*.72,tgt.z+Math.cos(a)*dist);cam.lookAt(tgt);
+ sm.forEach(s=>{const k=(s.userData.t+t*.08)%1;s.position.set(VX+Math.sin(k*6)*.15*k,H(VX,VZ)+.2+k*2.2,VZ-k*.3);s.scale.setScalar(.3+k*1.4);s.material.opacity=Math.sin(k*Math.PI)*.8});
+ glow.intensity=5+Math.sin(t*3)*1.5;ren.render(sc,cam);
+ pins.forEach((el,i)=>{v.copy(spots[i]).project(cam);el.style.left=(v.x*.5+.5)*innerWidth+'px';el.style.top=(-v.y*.5+.5)*innerHeight+'px'})});
+</script>
+<script type="module">
 const P=['linear-gradient(180deg,#5b6b7d 0%,#c98a5a 42%,#3a3029 44%,#22201d 100%)','linear-gradient(180deg,#2c2a38 0%,#8a5a6a 38%,#e09060 46%,#1f1a18 48%,#3a2d24 100%)','linear-gradient(180deg,#46505c 0%,#7d8a8f 40%,#2b2d2a 42%,#4c4a3d 100%)'];
 document.querySelectorAll('.p1,.p2,.p3').forEach((e,i)=>e.style.background=P[i]);
 const D=[['Volcano Ridge Cabin','$876','4.8',0,2],['Lava Loft','$681','4.7',1,1],['Highland Hut','$694','4.6',2,0]];
-const pins=[...document.querySelectorAll('.pin')],card=document.getElementById('card'),cur=document.getElementById('cur'),btn=document.getElementById('btn');
+const pins=window.PINS,card=document.getElementById('card'),cur=document.getElementById('cur'),btn=document.getElementById('btn');
 function mv(x,y){cur.style.left=x+'%';cur.style.top=y+'%'}
 let k=0;
 function step(){
@@ -84,10 +120,10 @@ function step(){
  btn.textContent=s==4?'◉ Show AR view':'✕ Close view';
  if(s<3){const d=D[s];card.style.opacity=0;card.style.transform='translateY(14px)';
   setTimeout(()=>{document.getElementById('cn').textContent=d[0];document.getElementById('cp').firstChild.textContent=d[1]+' ';document.getElementById('cr').textContent=d[2];document.getElementById('cph').style.background=P[d[3]];card.style.opacity=1;card.style.transform='none'},450);
-  pins.forEach((p,i)=>p.classList.toggle('on',i==d[4]));
-  const r=pins[d[4]].getBoundingClientRect();mv(r.left/innerWidth*100+2,r.top/innerHeight*100+3)}
- if(s==3){pins.forEach(p=>p.classList.remove('on'));mv(50,92)}
+  pins.forEach((p,i)=>p.classList.toggle('on',i==d[4]));FOCUS(d[4]);
+  setTimeout(()=>{const r=pins[d[4]].getBoundingClientRect();mv(r.left/innerWidth*100+1,r.bottom/innerHeight*100-2)},1200)}
+ if(s==3){pins.forEach(p=>p.classList.remove('on'));FOCUS(-1);mv(50,92)}
  if(s==4)mv(52,52);
  k++}
-document.getElementById('cph').style.background=P[0];mv(30,80);step();setInterval(step,2600);
+document.getElementById('cph').style.background=P[0];mv(30,80);step();setInterval(step,3200);
 </script></body></html>
