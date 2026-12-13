@@ -31,9 +31,11 @@ header .wrap{display:grid;grid-template-columns:1fr 1fr 1fr;align-items:start;pa
 .hr nav a{display:block;font-family:var(--serif);font-size:12px;color:var(--g);line-height:1.25}.hr nav a:hover{color:var(--ink)}
 /* hero */
 .hero{height:100vh;min-height:640px;position:relative;overflow:hidden}
-.ring{position:absolute;top:13vh;left:50%;width:0;height:0;perspective:1400px;transform-style:preserve-3d}
-.ring-in{position:absolute;transform-style:preserve-3d;animation:spin 60s linear infinite}
-.card{position:absolute;left:-90px;top:0;width:180px;height:112px;border-radius:6px;backface-visibility:hidden;box-shadow:0 10px 30px #0002;overflow:hidden}
+.ring{position:absolute;top:125px;left:0;right:0;height:200px;perspective:900px;perspective-origin:50% 40%;transform-style:preserve-3d}
+.ring-in{position:absolute;left:50%;top:0;transform-style:preserve-3d;animation:spin 90s linear infinite}
+.card{position:absolute;left:-130px;top:0;width:260px;height:150px;border-radius:4px;backface-visibility:hidden;box-shadow:0 18px 30px -10px #0004;overflow:hidden;color:#fff;font:600 13px Geist}
+.card::after{content:"▶";position:absolute;right:10px;bottom:8px;font-size:10px;opacity:.7}
+.card span{position:absolute;left:12px;bottom:10px;max-width:70%}
 @keyframes spin{from{transform:rotateY(0)}to{transform:rotateY(-360deg)}}
 .portrait{position:absolute;left:50%;bottom:0;transform:translateX(-50%);width:min(760px,90vw);height:calc(100vh - 150px);z-index:2}
 .portrait img{filter:saturate(.9);width:100%;height:100%;object-fit:contain;object-position:bottom;-webkit-mask:linear-gradient(#000 45%,transparent 92%);mask:linear-gradient(#000 45%,transparent 92%)}
@@ -196,8 +198,8 @@ footer{padding:120px 0 30px}
 
 <script>
 // cards ring
-const ring=document.getElementById('ring'),N=14,R=620,pal=['#f3ec9b','#1c1c1c','#2b2b2b','#d8d1c4','#111','#e9e3a0','#3a3a3a'];
-for(let i=0;i<N;i++){const c=document.createElement('div');c.className='card';c.style.background=`linear-gradient(135deg,${pal[i%7]},${pal[(i+3)%7]})`;c.style.transform=`rotateY(${i*360/N}deg) translateZ(-${R}px) rotateY(180deg)`;ring.appendChild(c)}
+const ring=document.getElementById('ring'),N=26,R=1150,pal=[['#f3ec9b','#e5dca0'],['#1b1b1b','#3a3a3a'],['#7c6cf0','#2b2b2b'],['#d9d4cc','#a8a39b'],['#0f1416','#2c3e46'],['#b33a3a','#2a1a1a'],['#e8e8e8','#bdbdbd']],tt=['Video review sản phẩm','Hướng dẫn nhanh','Campaign mới','Behind the scenes','Phân tích xu hướng','Tips sáng tạo','Case study'];
+for(let i=0;i<N;i++){const c=document.createElement('div'),p=pal[i%7];c.className='card';c.style.background=`linear-gradient(120deg,${p[0]},${p[1]})`;if(i%7==0||i%7==3||i%7==6)c.style.color='#111';c.innerHTML=`<span>${tt[i%7]}</span>`;c.style.transform=`rotateY(${i*360/N}deg) translateZ(-${R}px)`;ring.appendChild(c)}
 // split words
 document.querySelectorAll('.words').forEach(el=>{let k=0;const walk=n=>{[...n.childNodes].forEach(ch=>{if(ch.nodeType==3){const f=document.createDocumentFragment();ch.textContent.split(/(\s+)/).forEach(t=>{if(!t)return;if(/^\s+$/.test(t))f.append(t);else{const s=document.createElement('span');s.className='w'+(k%2?' dim':'');if(!el.matches('p,.collab,h1'))s.className='w'+(k>0&&k%2?' dim':'');if(el.matches('p,h1,.collab'))s.className='w';s.textContent=t;s.style.transitionDelay=k*60+'ms';k++;f.append(s)}});ch.replaceWith(f)}else if(ch.nodeName!='BR')walk(ch)})};walk(el)});
 // reviews
