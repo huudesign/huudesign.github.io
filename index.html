@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Huu Design — Content Creator</title>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter:wght@400;500&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+:root{--ink:#111;--mute:#8a8a8a;--line:#e8e8e8}
+body{font-family:Inter,sans-serif;color:var(--ink);background:#fff;-webkit-font-smoothing:antialiased}
+.serif{font-family:'Instrument Serif',serif;font-weight:400}
+a{color:inherit;text-decoration:none}
+header{position:fixed;top:0;left:0;right:0;z-index:10;display:grid;grid-template-columns:1fr 1fr 1fr;align-items:start;padding:14px 18vw;background:linear-gradient(#fff 60%,#fff0)}
+.logo{font-family:'Instrument Serif';font-size:26px}
+.based{font-size:12px;color:var(--mute)}.based b{display:block;color:var(--ink);font-weight:400}
+.right{display:flex;justify-content:flex-end;gap:40px;font-size:12px}
+.right nav a{display:block;color:var(--mute);line-height:1.4}.right nav a:hover{color:var(--ink)}
+.btn{display:inline-flex;align-items:center;gap:10px;border:1px solid var(--line);border-radius:99px;padding:6px 14px 6px 6px;font-size:13px;height:fit-content;background:#fff;transition:.3s}
+.btn i{width:22px;height:22px;border-radius:50%;background:var(--ink);color:#fff;display:grid;place-items:center;font-style:normal;font-size:12px}
+.btn:hover{background:var(--ink);color:#fff}
+.hero{min-height:100vh;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;padding-top:100px;position:relative;overflow:hidden}
+.portrait{width:min(560px,80vw);aspect-ratio:4/5;background:radial-gradient(ellipse at 50% 35%,#d9d9d9,#f6f6f6 60%,#fff 75%);border-radius:50% 50% 0 0;-webkit-mask:linear-gradient(#000 70%,transparent)}
+.hero-text{position:absolute;bottom:12vh;text-align:center}
+.hero-text small{letter-spacing:.2em;font-size:11px;color:var(--mute)}
+.hero-text h1{font-size:clamp(56px,9vw,140px);line-height:.95;margin:10px 0 24px}
+.hero-text h1 em{font-style:italic;color:var(--mute)}
+section{padding:140px 18vw;border-top:1px solid var(--line)}
+.label{font-size:11px;letter-spacing:.2em;color:var(--mute);text-transform:uppercase;margin-bottom:18px}
+h2{font-size:clamp(40px,5.5vw,80px);line-height:1}
+h2 em{font-style:italic;color:var(--mute)}
+.quote{font-size:clamp(26px,3vw,42px);line-height:1.25;max-width:900px}
+.marquee{overflow:hidden;white-space:nowrap;padding:60px 0;border-top:1px solid var(--line)}
+.marquee div{display:inline-block;animation:mq 30s linear infinite;font-family:'Instrument Serif';font-size:34px;color:#bbb}
+.marquee span{margin:0 40px}
+@keyframes mq{to{transform:translateX(-50%)}}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:30px;margin-top:70px}
+.stats b{font-family:'Instrument Serif';font-weight:400;font-size:64px;display:block}
+.stats p{font-size:11px;letter-spacing:.15em;color:var(--mute);text-transform:uppercase}
+.services{margin-top:60px}
+.svc{display:grid;grid-template-columns:1fr 1.3fr;gap:40px;padding:40px 0;border-top:1px solid var(--line)}
+.svc h3{font-size:44px}.svc p{color:#555;line-height:1.6;margin-bottom:16px}
+.tags{display:flex;flex-wrap:wrap;gap:8px}.tags span{font-size:10px;letter-spacing:.15em;border:1px solid var(--line);border-radius:99px;padding:6px 12px}
+details{border-top:1px solid var(--line);padding:24px 0}
+summary{cursor:pointer;font-family:'Instrument Serif';font-size:28px;list-style:none;display:flex;justify-content:space-between}
+summary::after{content:'+'}details[open] summary::after{content:'–'}
+details p{color:#555;margin-top:12px;line-height:1.6;max-width:700px}
+.faq{display:grid;grid-template-columns:1fr 1.5fr;gap:60px}
+footer{padding:100px 18vw 40px;text-align:center;border-top:1px solid var(--line)}
+footer h2{margin-bottom:30px}
+.reveal{opacity:0;transform:translateY(30px);transition:1s cubic-bezier(.2,.7,.2,1)}.reveal.in{opacity:1;transform:none}
+@media(max-width:800px){header,section,footer{padding-left:6vw;padding-right:6vw}header{grid-template-columns:1fr 1fr}.based{display:none}.right nav{display:none}.stats,.svc,.faq{grid-template-columns:1fr 1fr}.svc,.faq{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<header>
+ <a class="logo" href="#">Huu Design.</a>
+ <div class="based">Based in<b>Việt Nam</b></div>
+ <div class="right"><nav><a href="#works">Works</a><a href="#process">Process</a><a href="#about">About</a><a href="#contact">Contact</a></nav><a class="btn" href="#contact"><i>→</i>Book a call</a></div>
+</header>
+
+<div class="hero">
+ <div class="portrait"></div>
+ <div class="hero-text reveal">
+  <small>HI, I'M HUU DESIGN</small>
+  <h1 class="serif">Content <em>Creator</em></h1>
+  <a class="btn" href="#contact"><i>→</i>Work with me</a>
+ </div>
+</div>
+
+<section><p class="quote serif reveal">“Tôi giúp các thương hiệu kể câu chuyện sản phẩm bằng những video người xem thực sự muốn xem hết.”</p></section>
+
+<div class="marquee"><div><span>Brand One</span><span>Brand Two</span><span>Brand Three</span><span>Brand Four</span><span>Brand Five</span><span>Brand Six</span><span>Brand One</span><span>Brand Two</span><span>Brand Three</span><span>Brand Four</span><span>Brand Five</span><span>Brand Six</span></div></div>
+
+<section id="works">
+ <p class="label">Why me</p>
+ <h2 class="serif reveal">Video khiến sản phẩm <em>dễ hiểu</em></h2>
+ <div class="stats">
+  <div><b data-n="20">0</b><p>Thương hiệu đã hợp tác</p></div>
+  <div><b data-n="500" data-s="K+">0</b><p>Tổng lượt xem</p></div>
+  <div><b data-n="10" data-s="K+">0</b><p>Người theo dõi</p></div>
+  <div><b data-n="100" data-s="+">0</b><p>Video đã đăng</p></div>
+ </div>
+</section>
+
+<section id="process">
+ <p class="label">How I work</p>
+ <h2 class="serif reveal">Dịch vụ <em>của tôi</em></h2>
+ <div class="services">
+  <div class="svc reveal"><h3 class="serif">Video Content</h3><div><p>Bạn gửi brief và sản phẩm. Tôi viết kịch bản, quay, dựng và đăng tải — rồi gửi lại số liệu.</p><div class="tags"><span>BRIEF</span><span>SCRIPT</span><span>SHOOT & EDIT</span><span>REPORT</span></div></div></div>
+  <div class="svc reveal"><h3 class="serif">Bài viết & Thread</h3><div><p>Bài đăng phân tích sản phẩm, chiến dịch bằng ngôn ngữ dễ hiểu, theo giọng riêng.</p><div class="tags"><span>THREADS</span><span>POSTS</span><span>LAUNCH</span></div></div></div>
+  <div class="svc reveal"><h3 class="serif">Livestream & Hình ảnh</h3><div><p>Dẫn livestream, AMA cùng cộng đồng; thiết kế ảnh cho thông báo và chiến dịch.</p><div class="tags"><span>LIVE</span><span>IMAGE POSTS</span></div></div></div>
+  <div class="svc reveal"><h3 class="serif">Quản lý chiến dịch</h3><div><p>Lên kế hoạch nội dung, chăm sóc cộng đồng và theo dõi hiệu quả.</p><div class="tags"><span>PLANNING</span><span>COMMUNITY</span><span>TRACKING</span></div></div></div>
+ </div>
+</section>
+
+<section id="about"><p class="label">About me</p><p class="quote serif reveal">“Câu chuyện của bạn ở đây — hành trình bắt đầu, và những thương hiệu bạn đã đồng hành.”</p></section>
+
+<section class="faq"><div><p class="label">FAQ</p><h2 class="serif">Câu hỏi <em>thường gặp</em></h2></div><div>
+ <details><summary>Bạn làm loại nội dung gì?</summary><p>Video giới thiệu sản phẩm, hướng dẫn, video chiến dịch, bài viết và livestream.</p></details>
+ <details><summary>Quy trình một dự án video?</summary><p>Nhận brief → nghiên cứu → kịch bản → quay dựng → đăng → báo cáo hiệu quả.</p></details>
+ <details><summary>Mất bao lâu và chi phí ra sao?</summary><p>Tùy brief và định dạng. Gửi brief, tôi sẽ báo thời gian và giá.</p></details>
+</div></section>
+
+<footer id="contact"><h2 class="serif">Cùng làm <em>điều gì đó</em></h2><a class="btn" href="#"><i>→</i>Book a call</a><p style="margin-top:60px;font-size:12px;color:var(--mute)">© 2026 Huu Design</p></footer>
+
+<script>
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(!e.isIntersecting)return;e.target.classList.add('in');
+ if(e.target.dataset.n){const n=+e.target.dataset.n,s=e.target.dataset.s||'';let t0=null;const f=t=>{t0??=t;const p=Math.min((t-t0)/1500,1);e.target.textContent=Math.round(n*(1-Math.pow(1-p,3)))+s;p<1&&requestAnimationFrame(f)};requestAnimationFrame(f)}
+ io.unobserve(e.target)}),{threshold:.2});
+document.querySelectorAll('.reveal,[data-n]').forEach(el=>io.observe(el));
+</script>
+</body>
+</html>
