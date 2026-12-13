@@ -31,7 +31,7 @@ background:radial-gradient(40% 35% at 30% 25%,#7d6a3a,transparent 70%),radial-gr
 .pin b{display:block;padding:6px 11px;border-radius:14px;font-size:12px;font-weight:700;background:rgba(40,34,30,.7);color:#eee;border:1px solid rgba(255,255,255,.2);backdrop-filter:blur(6px);transition:.4s}
 .pin.on b{background:#fff;color:#111;transform:scale(1.15)}
 .volc{position:absolute;left:20%;top:16%;width:70px;height:70px;border-radius:50%;background:radial-gradient(#ff7a2a 0 12%,#5a3a26 14%,#3a2b20 60%,transparent 70%)}
-.card{position:absolute;right:8%;top:16%;width:300px;border-radius:16px;overflow:hidden;background:rgba(32,28,25,.82);border:1px solid rgba(255,255,255,.1);backdrop-filter:blur(14px);box-shadow:0 30px 60px rgba(0,0,0,.5);transition:opacity .5s,transform .6s cubic-bezier(.3,.7,.2,1)}
+.card{position:absolute;z-index:8;right:8%;top:16%;width:300px;border-radius:16px;overflow:hidden;background:rgba(32,28,25,.82);border:1px solid rgba(255,255,255,.1);backdrop-filter:blur(14px);box-shadow:0 30px 60px rgba(0,0,0,.5);transition:opacity .5s,transform .6s cubic-bezier(.3,.7,.2,1)}
 .card .ph{height:160px;transition:background .5s}
 .card .tx{padding:14px 16px 16px;display:flex;justify-content:space-between;font-size:14px}
 .card small{display:block;color:#9c958e;font-size:11px;margin-top:4px}
@@ -48,7 +48,17 @@ background:#1b1b1d;border:1px solid rgba(255,255,255,.08);box-shadow:0 40px 80px
 .mc.big{flex:1.3}.mc.big .ph{height:110px}
 body.m .scene{opacity:0}
 body.m .map{opacity:1;transform:none}
-.cur{position:fixed;width:18px;height:18px;z-index:30;pointer-events:none;transition:left 1.1s cubic-bezier(.5,0,.2,1),top 1.1s cubic-bezier(.5,0,.2,1)}
+.x{position:fixed;width:18px;height:18px;z-index:30;pointer-events:none;transition:left 1.1s cubic-bezier(.5,0,.2,1),top 1.1s cubic-bezier(.5,0,.2,1)}
+#gl{cursor:grab}.pin b{cursor:pointer}.pin:hover b{background:#fff;color:#111}
+.card{opacity:0;transform:translateY(14px);pointer-events:none;cursor:pointer}.card.show{opacity:1;transform:none;pointer-events:auto}
+.hrt{font-style:normal;margin-right:8px;color:#bbb}.hrt.on{color:#ef4b3c}.btm{cursor:pointer}.mp,.mc{cursor:pointer}.mc:hover{transform:translateY(-6px)}
+.side i{cursor:pointer}.search,.me .av{cursor:pointer}
+#room{position:fixed;inset:0;z-index:15;opacity:0;pointer-events:none;transition:.7s}body.room #room{opacity:1;pointer-events:auto}
+#room .rp{position:absolute;inset:0;transform:scale(1.08);transition:transform 1.2s}body.room #room .rp{transform:none}
+#room .ri{position:absolute;right:8%;bottom:110px;width:260px;padding:16px;border-radius:14px;background:rgba(32,28,25,.85);backdrop-filter:blur(12px);font-size:14px}
+#room small{display:block;color:#9c958e;margin:4px 0 8px}#room em{font-style:normal;font-weight:700;display:block;margin-bottom:12px}
+#room a{display:block;text-align:center;padding:9px;border-radius:20px;background:#ef4b3c;font-size:13px;font-weight:600;cursor:pointer}
+body.room .btm:before{content:"✕ Close view";}body.room .btm{font-size:0}body.room .btm:before{font-size:12px}
 </style></head><body>
 <div class="top"><div class="logo"><i></i>Ember</div>
 <div class="search"><span>⌖ Iceland Highlands</span><span>▦ May 15 – 17</span><span>☺ 2 guests</span><b>⌕</b></div>
@@ -57,16 +67,16 @@ body.m .map{opacity:1;transform:none}
 
 <div class="scene"><canvas id="gl"></canvas>
 <div class="pin"><b>$694</b></div><div class="pin"><b>$681</b></div><div class="pin"><b>$876</b></div>
-<div class="card" id="card"><div class="ph" id="cph"></div><div class="tx"><div><b id="cn">Volcano Ridge Cabin</b><small>▭ 1 bed</small><em id="cp">$876 <small style="display:inline">USD night</small></em></div><b>★ <span id="cr">4.8</span></b></div></div>
+<div class="card" id="card"><div class="ph" id="cph"></div><div class="tx"><div><b id="cn">Volcano Ridge Cabin</b><small>▭ 1 bed</small><em id="cp">$876 <small style="display:inline">USD night</small></em></div><b><i class="hrt">♡</i> ★ <span id="cr">4.8</span></b></div></div>
 </div>
 <div class="map"><svg viewBox="0 0 760 400"><g fill="none" stroke="#555" stroke-width="1">
 <path d="M0 80 C120 40 220 120 380 70 S640 40 760 90"/><path d="M0 140 C140 100 260 170 400 130 S650 100 760 150"/><path d="M0 200 C150 170 270 230 420 190 S660 170 760 210"/><path d="M60 0 C90 90 40 180 120 260"/><path d="M520 0 C480 110 560 200 500 300"/><circle cx="300" cy="110" r="40"/><circle cx="300" cy="110" r="70"/><circle cx="620" cy="80" r="30"/><circle cx="620" cy="80" r="55"/></g></svg>
 <span class="mp" style="left:8%;top:11%">$694</span><span class="mp" style="left:24%;top:14%">$681</span><span class="mp" style="left:47%;top:18%">$876</span><span class="mp" style="left:72%;top:13%">$812</span><span class="mp" style="left:22%;top:34%">$638</span><span class="mp" style="left:52%;top:36%">$745</span><span class="mp" style="left:78%;top:32%">$702</span>
 <div class="mcards"><div class="mc"><div class="ph p1"></div><p>Blackstone Suite · ★4.6<br><b>$745</b> night</p></div><div class="mc big"><div class="ph p2"></div><p>Aurora Cabin · ★4.7<br><b>$702</b> night</p></div><div class="mc"><div class="ph p3"></div><p>Volcano Ridge Cabin · ★4.8<br><b>$876</b> night</p></div></div>
 </div>
-<div class="btm" id="btn">✕ Close view</div>
-<svg class="cur" id="cur" viewBox="0 0 18 18"><path d="M2 1 L2 15 L6 11 L9 17 L11 16 L8 10 L14 10 Z" fill="#fff" stroke="#000" stroke-width="1"/></svg>
-<script type="importmap">{"imports":{"three":"https://unpkg.com/three@0.160.0/build/three.module.js"}}</script>
+<div class="btm" id="btn">▦ Map view</div>
+<div id="room"><div class="rp"></div><div class="ri"><b></b><small>▭ 1 bed · ★ 4.7</small><em></em><a>Reserve</a></div></div>
+<script type="importmap">{"imports":{"three":"./three.module.js"}}</script>
 <script type="module">
 import * as T from 'three';
 const cv=document.getElementById('gl'),ren=new T.WebGLRenderer({canvas:cv,antialias:true,alpha:true});ren.setPixelRatio(Math.min(2,devicePixelRatio));
@@ -77,16 +87,16 @@ function h2(x,y){const s=Math.sin(x*127.1+y*311.7)*43758.5453;return s-Math.floo
 function vn(x,y){const i=Math.floor(x),j=Math.floor(y),f=x-i,g=y-j,u=f*f*(3-2*f),v=g*g*(3-2*g);return (h2(i,j)*(1-u)+h2(i+1,j)*u)*(1-v)+(h2(i,j+1)*(1-u)+h2(i+1,j+1)*u)*v}
 function fbm(x,y){let a=0,m=.5;for(let k=0;k<5;k++){a+=m*vn(x,y);x*=2.03;y*=2.03;m*=.5}return a}
 const W=10,D=7,river=z=>-.6+Math.sin(z*.9)*1.6+Math.sin(z*2.1)*.35, VX=-2.6,VZ=-1.6;
-function H(x,z){let h=Math.pow(fbm(x*.35+3,z*.35+7),2.2)*2.6;
- const r=Math.hypot(x-VX,z-VZ);h+=Math.max(0,1.9-r*.95)*1.1; if(r<.35)h-=(.35-r)*1.6;
- const dr=Math.abs(x-river(z));h*=T.MathUtils.smoothstep(dr,.15,1.1)*.9+.1;if(dr<.28)h=Math.min(h,.04);
+function H(x,z){let h=Math.pow(fbm(x*.35+3,z*.35+7),2.2)*1.7;
+ const r=Math.hypot(x-VX,z-VZ);h+=Math.max(0,1.9-r*.95)*.8; if(r<.35)h-=(.35-r)*1.6;
+ const dr=Math.abs(x-river(z));h*=T.MathUtils.smoothstep(dr,.15,1.6)*.9+.1;if(dr<.28)h=Math.min(h,.04);
  const e=Math.min(W/2-Math.abs(x),D/2-Math.abs(z));h*=T.MathUtils.smoothstep(e,0,.6);return h+.08}
 const g=new T.PlaneGeometry(W,D,220,154);g.rotateX(-Math.PI/2);const p=g.attributes.position,col=[];const c=new T.Color();
 for(let i=0;i<p.count;i++){const x=p.getX(i),z=p.getZ(i),h=H(x,z);p.setY(i,h);const r=Math.hypot(x-VX,z-VZ),dr=Math.abs(x-river(z)),n=fbm(x*2,z*2);
  if(dr<.3&&h<.15)c.set(0xbfe3f0).lerp(new T.Color(0x4f8fb0),dr/.3);
  else if(r<.4)c.set(0xff6a20);
- else if(h>1.7)c.set(0x6e6660).lerp(new T.Color(0x3b342f),n);
- else if(h>.9)c.set(0x6d6a3a).lerp(new T.Color(0x4a3a2a),(h-.9)/.8);
+ else if(h>1.2)c.set(0x6e6660).lerp(new T.Color(0x3b342f),n);
+ else if(h>.6)c.set(0x6d6a3a).lerp(new T.Color(0x4a3a2a),(h-.6)/.6);
  else c.set(0x5d7a2c).lerp(new T.Color(0x8a8c3e),n*.9);
  col.push(c.r,c.g,c.b)}
 g.setAttribute('color',new T.Float32BufferAttribute(col,3));g.computeVertexNormals();
@@ -99,31 +109,37 @@ const sm=[],stx=(()=>{const k=document.createElement('canvas');k.width=k.height=
 for(let i=0;i<14;i++){const s=new T.Sprite(new T.SpriteMaterial({map:stx,transparent:true,depthWrite:false}));s.userData.t=i/14;sc.add(s);sm.push(s)}
 const spots=[[-1.2,-2.1],[-2.8,1.7],[1.6,.9]].map(([x,z])=>new T.Vector3(x,H(x,z)+.05,z));
 const pins=[...document.querySelectorAll('.pin')];window.PINS=pins;
-let yaw=-.6,ty=-.6,dist=12.5,td=12.5,tgt=new T.Vector3(),tt=new T.Vector3();
-window.FOCUS=i=>{if(i<0){tt.set(0,0,0);td=12.5;ty=-.6}else{tt.copy(spots[i]).multiplyScalar(.5);td=9.5;ty=-.6+(i-1)*.35}};
+let yaw=-.6,ty=-.6,pit=.62,tp=.62,dist=17,td=17,tgt=new T.Vector3(),tt=new T.Vector3();
+window.FOCUS=i=>{if(i<0){tt.set(0,0,0);td=17}else{tt.copy(spots[i]).multiplyScalar(.6);td=14;ty=Math.atan2(spots[i].x,spots[i].z)*.35-.6}};
+let dg=null,moved=0;
+cv.addEventListener('pointerdown',e=>{dg=[e.clientX,e.clientY];moved=0;cv.setPointerCapture(e.pointerId);cv.style.cursor='grabbing'});
+cv.addEventListener('pointermove',e=>{if(!dg)return;const dx=e.clientX-dg[0],dy=e.clientY-dg[1];moved+=Math.abs(dx)+Math.abs(dy);ty-=dx*.006;tp=Math.min(1.25,Math.max(.25,tp+dy*.004));dg=[e.clientX,e.clientY]});
+cv.addEventListener('pointerup',()=>{dg=null;cv.style.cursor='grab';if(moved<4)window.UNSEL&&UNSEL()});
+cv.addEventListener('wheel',e=>{e.preventDefault();td=Math.min(24,Math.max(7,td*(1+e.deltaY*.001)))},{passive:false});
 const clk=new T.Clock(),v=new T.Vector3();
-ren.setAnimationLoop(()=>{const t=clk.getElapsedTime();yaw+=(ty-yaw)*.03;dist+=(td-dist)*.03;tgt.lerp(tt,.03);
- const a=yaw+Math.sin(t*.15)*.08;cam.position.set(tgt.x+Math.sin(a)*dist,tgt.y+dist*.72,tgt.z+Math.cos(a)*dist);cam.lookAt(tgt);
- sm.forEach(s=>{const k=(s.userData.t+t*.08)%1;s.position.set(VX+Math.sin(k*6)*.15*k,H(VX,VZ)+.2+k*2.2,VZ-k*.3);s.scale.setScalar(.3+k*1.4);s.material.opacity=Math.sin(k*Math.PI)*.8});
- glow.intensity=5+Math.sin(t*3)*1.5;ren.render(sc,cam);
+ren.setAnimationLoop(()=>{const t=clk.getElapsedTime();if(!dg&&!document.body.classList.contains('sel'))ty-=.0006;
+ yaw+=(ty-yaw)*.06;pit+=(tp-pit)*.06;dist+=(td-dist)*.05;tgt.lerp(tt,.05);
+ cam.position.set(tgt.x+Math.sin(yaw)*Math.cos(pit)*dist,tgt.y+Math.sin(pit)*dist,tgt.z+Math.cos(yaw)*Math.cos(pit)*dist);cam.lookAt(tgt);
+ sm.forEach(s=>{const k=(s.userData.t+t*.08)%1;s.position.set(VX+Math.sin(k*6)*.15*k,H(VX,VZ)+.2+k*2.2,VZ-k*.3);s.scale.setScalar(.3+k*1.4);s.material.opacity=Math.sin(k*Math.PI)*.4});
+ glow.intensity=2+Math.sin(t*3)*.6;ren.render(sc,cam);
  pins.forEach((el,i)=>{v.copy(spots[i]).project(cam);el.style.left=(v.x*.5+.5)*innerWidth+'px';el.style.top=(-v.y*.5+.5)*innerHeight+'px'})});
 </script>
 <script type="module">
 const P=['linear-gradient(180deg,#5b6b7d 0%,#c98a5a 42%,#3a3029 44%,#22201d 100%)','linear-gradient(180deg,#2c2a38 0%,#8a5a6a 38%,#e09060 46%,#1f1a18 48%,#3a2d24 100%)','linear-gradient(180deg,#46505c 0%,#7d8a8f 40%,#2b2d2a 42%,#4c4a3d 100%)'];
 document.querySelectorAll('.p1,.p2,.p3').forEach((e,i)=>e.style.background=P[i]);
-const D=[['Volcano Ridge Cabin','$876','4.8',0,2],['Lava Loft','$681','4.7',1,1],['Highland Hut','$694','4.6',2,0]];
-const pins=[...document.querySelectorAll('.pin')],card=document.getElementById('card'),cur=document.getElementById('cur'),btn=document.getElementById('btn');
-function mv(x,y){cur.style.left=x+'%';cur.style.top=y+'%'}
-let k=0;
-function step(){
- const s=k%5;document.body.classList.toggle('m',s==4);
- btn.textContent=s==4?'◉ Show AR view':'✕ Close view';
- if(s<3){const d=D[s];card.style.opacity=0;card.style.transform='translateY(14px)';
-  setTimeout(()=>{document.getElementById('cn').textContent=d[0];document.getElementById('cp').firstChild.textContent=d[1]+' ';document.getElementById('cr').textContent=d[2];document.getElementById('cph').style.background=P[d[3]];card.style.opacity=1;card.style.transform='none'},450);
-  pins.forEach((p,i)=>p.classList.toggle('on',i==d[4]));window.FOCUS&&FOCUS(d[4]);
-  setTimeout(()=>{const r=pins[d[4]].getBoundingClientRect();mv(r.left/innerWidth*100+1,r.bottom/innerHeight*100-2)},1200)}
- if(s==3){pins.forEach(p=>p.classList.remove('on'));window.FOCUS&&FOCUS(-1);mv(50,92)}
- if(s==4)mv(52,52);
- k++}
-document.getElementById('cph').style.background=P[0];mv(30,80);step();setInterval(step,3200);
+const D=[['Highland Hut','$694','4.6',2],['Lava Loft','$681','4.7',1],['Volcano Ridge Cabin','$876','4.8',0]];
+const pins=[...document.querySelectorAll('.pin')],card=document.getElementById('card'),btn=document.getElementById('btn'),room=document.getElementById('room');
+let cur=-1;
+function sel(i){cur=i;const d=D[i];document.body.classList.add('sel');card.classList.remove('show');
+ setTimeout(()=>{document.getElementById('cn').textContent=d[0];document.getElementById('cp').firstChild.textContent=d[1]+' ';document.getElementById('cr').textContent=d[2];document.getElementById('cph').style.background=P[d[3]];card.classList.add('show')},250);
+ pins.forEach((p,j)=>p.classList.toggle('on',j==i));FOCUS(i)}
+window.UNSEL=()=>{cur=-1;document.body.classList.remove('sel');card.classList.remove('show');pins.forEach(p=>p.classList.remove('on'));FOCUS(-1)};
+pins.forEach((p,i)=>p.onclick=()=>sel(i));
+card.onclick=e=>{if(e.target.closest('.hrt')){e.target.closest('.hrt').classList.toggle('on');return}
+ const d=D[cur];room.querySelector('.rp').style.background=P[d[3]];room.querySelector('b').textContent=d[0];room.querySelector('em').textContent=d[1]+' USD night';document.body.classList.add('room')};
+btn.onclick=()=>{if(document.body.classList.contains('room'))return document.body.classList.remove('room');
+ const m=document.body.classList.toggle('m');btn.textContent=m?'◉ Show AR view':'▦ Map view';if(m)UNSEL()};
+const mapIdx={'$694':0,'$681':1,'$876':2};
+document.querySelectorAll('.mp,.mc').forEach(el=>el.onclick=()=>{const k=(el.querySelector('b')||el).textContent.trim();document.body.classList.remove('m');btn.textContent='▦ Map view';sel(mapIdx[k]??2)});
+document.querySelectorAll('.side i').forEach(i=>i.onclick=()=>{document.querySelectorAll('.side i').forEach(x=>x.classList.remove('on'));i.classList.add('on')});
 </script></body></html>
