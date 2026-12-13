@@ -112,7 +112,7 @@ ren.setAnimationLoop(()=>{const t=clk.getElapsedTime();yaw+=(ty-yaw)*.03;dist+=(
 const P=['linear-gradient(180deg,#5b6b7d 0%,#c98a5a 42%,#3a3029 44%,#22201d 100%)','linear-gradient(180deg,#2c2a38 0%,#8a5a6a 38%,#e09060 46%,#1f1a18 48%,#3a2d24 100%)','linear-gradient(180deg,#46505c 0%,#7d8a8f 40%,#2b2d2a 42%,#4c4a3d 100%)'];
 document.querySelectorAll('.p1,.p2,.p3').forEach((e,i)=>e.style.background=P[i]);
 const D=[['Volcano Ridge Cabin','$876','4.8',0,2],['Lava Loft','$681','4.7',1,1],['Highland Hut','$694','4.6',2,0]];
-const pins=window.PINS,card=document.getElementById('card'),cur=document.getElementById('cur'),btn=document.getElementById('btn');
+const pins=[...document.querySelectorAll('.pin')],card=document.getElementById('card'),cur=document.getElementById('cur'),btn=document.getElementById('btn');
 function mv(x,y){cur.style.left=x+'%';cur.style.top=y+'%'}
 let k=0;
 function step(){
@@ -120,9 +120,9 @@ function step(){
  btn.textContent=s==4?'◉ Show AR view':'✕ Close view';
  if(s<3){const d=D[s];card.style.opacity=0;card.style.transform='translateY(14px)';
   setTimeout(()=>{document.getElementById('cn').textContent=d[0];document.getElementById('cp').firstChild.textContent=d[1]+' ';document.getElementById('cr').textContent=d[2];document.getElementById('cph').style.background=P[d[3]];card.style.opacity=1;card.style.transform='none'},450);
-  pins.forEach((p,i)=>p.classList.toggle('on',i==d[4]));FOCUS(d[4]);
+  pins.forEach((p,i)=>p.classList.toggle('on',i==d[4]));window.FOCUS&&FOCUS(d[4]);
   setTimeout(()=>{const r=pins[d[4]].getBoundingClientRect();mv(r.left/innerWidth*100+1,r.bottom/innerHeight*100-2)},1200)}
- if(s==3){pins.forEach(p=>p.classList.remove('on'));FOCUS(-1);mv(50,92)}
+ if(s==3){pins.forEach(p=>p.classList.remove('on'));window.FOCUS&&FOCUS(-1);mv(50,92)}
  if(s==4)mv(52,52);
  k++}
 document.getElementById('cph').style.background=P[0];mv(30,80);step();setInterval(step,3200);
