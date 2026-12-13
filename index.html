@@ -30,7 +30,7 @@ header .wrap{display:grid;grid-template-columns:1fr 1fr 1fr;align-items:start;pa
 .hr{display:flex;justify-content:flex-end;gap:36px}
 .hr nav a{display:block;font-family:var(--serif);font-size:12px;color:var(--g);line-height:1.25}.hr nav a:hover{color:var(--ink)}
 /* hero */
-.hero{height:100vh;min-height:640px;position:relative;overflow:hidden}
+.hero{user-select:none;height:100vh;min-height:640px;position:relative;overflow:hidden}
 .ring{position:absolute;top:104px;left:0;right:0;height:230px;perspective:1100px;perspective-origin:50% 50%}
 .ring-in{position:absolute;left:50%;top:50%;width:0;height:0;transform-style:preserve-3d}
 .card{position:absolute;left:-134px;top:-75.5px;width:268px;height:151px;border-radius:4px;backface-visibility:hidden;box-shadow:0 16px 40px rgba(11,11,11,.12);overflow:hidden;background:#ddd}
@@ -201,7 +201,12 @@ footer{padding:120px 0 30px}
 window.RING_VIDEOS=[1,2,3,4,5,6,7,8].map(i=>'v/t'+i+'.mp4');
 const ring=document.getElementById('ring'),N=16,R=723.2,VIDS=window.RING_VIDEOS||[];
 const tiles=[];for(let i=0;i<N;i++){const c=document.createElement('div');c.className='card';const v=VIDS[i%Math.max(VIDS.length,1)];if(v)c.innerHTML=`<video src="${v}" muted loop playsinline autoplay preload="metadata"></video>`;else c.style.background=`hsl(0 0% ${70+(i%4)*7}%)`;c.style.transform=`rotateY(${i*360/N}deg) translateZ(-${R}px)`;ring.appendChild(c);tiles.push(c)}
-let ang=0,lt=performance.now();(function spin(t){ang-=(t-lt)*0.00336;lt=t;ring.style.transform=`translateZ(${R/2}px) rotateY(${ang}deg)`;tiles.forEach((c,i)=>{const a=((i*360/N+ang)%360+360)%360;c.style.visibility=(a>100&&a<260)?'hidden':'visible'});requestAnimationFrame(spin)})(lt);
+let ang=0,lt=performance.now(),vel=-0.00336,drag=false,px=0,lastMove=0;const BASE=-0.00336,hero=document.querySelector('.hero');
+hero.style.cursor='grab';hero.style.touchAction='pan-y';
+hero.addEventListener('pointerdown',e=>{if(e.target.closest('a'))return;drag=true;px=e.clientX;lastMove=performance.now();hero.style.cursor='grabbing';hero.setPointerCapture(e.pointerId)});
+hero.addEventListener('pointermove',e=>{if(!drag)return;const now=performance.now(),dx=e.clientX-px,dt=Math.max(now-lastMove,1);ang+=dx*0.12;vel=dx*0.12/dt;px=e.clientX;lastMove=now});
+const up=()=>{if(!drag)return;drag=false;hero.style.cursor='grab'};hero.addEventListener('pointerup',up);hero.addEventListener('pointercancel',up);
+(function spin(t){const dt=t-lt;lt=t;if(!drag){vel+=(BASE-vel)*Math.min(dt*0.0025,1);ang+=vel*dt}ring.style.transform=`translateZ(${R/2}px) rotateY(${ang}deg)`;tiles.forEach((c,i)=>{const a=((i*360/N+ang)%360+360)%360;c.style.visibility=(a>100&&a<260)?'hidden':'visible'});requestAnimationFrame(spin)})(lt);
 // split words
 document.querySelectorAll('.words').forEach(el=>{let k=0;const walk=n=>{[...n.childNodes].forEach(ch=>{if(ch.nodeType==3){const f=document.createDocumentFragment();ch.textContent.split(/(\s+)/).forEach(t=>{if(!t)return;if(/^\s+$/.test(t))f.append(t);else{const s=document.createElement('span');s.className='w'+(k%2?' dim':'');if(!el.matches('p,.collab,h1'))s.className='w'+(k>0&&k%2?' dim':'');if(el.matches('p,h1,.collab'))s.className='w';s.textContent=t;s.style.transitionDelay=k*60+'ms';k++;f.append(s)}});ch.replaceWith(f)}else if(ch.nodeName!='BR')walk(ch)})};walk(el)});
 // reviews
