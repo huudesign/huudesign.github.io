@@ -211,6 +211,7 @@ html.lenis,html.lenis body{height:auto}.lenis.lenis-smooth{scroll-behavior:auto!
 </div></footer>
 
 <script>
+{
 // cards ring
 window.RING_VIDEOS=[1,2,3,4,5,6,7,8].map(i=>'v/t'+i+'.mp4?2');
 const ring=document.getElementById('ring'),N=16,R=723.2,VIDS=window.RING_VIDEOS||[];
@@ -249,6 +250,7 @@ const onS=()=>{const y=scrollY;hdr.style.transform=y>lastY&&y>200?'translateY(-1
  const b=document.getElementById('about').getBoundingClientRect();bbg.style.transform=`translateY(${b.top*-.12}px)`;};
 addEventListener('scroll',onS,{passive:true});
 if(window.Lenis){const lenis=new Lenis({duration:1.15,easing:t=>Math.min(1,1.001-Math.pow(2,-10*t)),smoothWheel:true});lenis.on('scroll',onS);(function raf(t){lenis.raf(t);requestAnimationFrame(raf)})(0);document.querySelectorAll('a[href^="#"]').forEach(a=>a.addEventListener('click',e=>{const id=a.getAttribute('href');if(id.length>1&&document.querySelector(id)){e.preventDefault();lenis.scrollTo(id,{offset:0})}}))}addEventListener('resize',onS);onS();
+}
 </script>
 </body>
 </html>
