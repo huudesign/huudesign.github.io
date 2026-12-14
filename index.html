@@ -118,12 +118,13 @@ footer{padding:120px 0 30px}
 .collab{font-size:clamp(80px,13vw,190px);line-height:.85;margin:12px 0 30px}
 .f-row{display:flex;justify-content:space-between;align-items:start}
 .f-row .h{font-family:var(--serif);font-size:18px;margin-top:6px}
+.f-music{position:relative;align-self:stretch}.f-music .btn{position:absolute;left:0;bottom:6px;white-space:nowrap;z-index:2}@media(min-width:1400px){.f-music .btn{left:auto;right:0}}
 .f-main{display:grid;grid-template-columns:60px 1fr 250px;gap:40px;align-items:end}
 .f-por{width:100%;height:auto;display:block;border-radius:4px;-webkit-mask:linear-gradient(#000 80%,transparent);mask:linear-gradient(#000 80%,transparent)}
 .old2{background:radial-gradient(ellipse 30% 22% at 50% 25%,#222 60%,transparent 62%),radial-gradient(ellipse 55% 55% at 50% 100%,#1a1a1a 70%,transparent 71%);-webkit-mask:linear-gradient(#000 85%,transparent);mask:linear-gradient(#000 85%,transparent)}
 .f-nav a{display:block;font-family:var(--serif);font-size:25px;padding:10px 0;border-top:1px solid var(--l)}
 .f-bot{display:flex;justify-content:space-between;margin-top:20px;font-family:var(--serif);font-size:13px}
-@media(max-width:820px){.hero-l{left:6vw}.hero-r{display:none}.masonry{columns:1}.logos{display:flex;flex-wrap:wrap;justify-content:center;gap:8px}.svc,.faq,.f-main{grid-template-columns:1fr}.svc-d{margin-left:0}.rev-head{grid-template-columns:1fr}.hr nav,.based{display:none}.behind .about{margin-left:6vw}.st{display:none}}
+@media(max-width:820px){.hero-l{left:6vw}.hero-r{display:none}.masonry{columns:1}.logos{display:flex;flex-wrap:wrap;justify-content:center;gap:8px}.svc,.faq,.f-main{grid-template-columns:1fr}.f-music .btn{position:static}.svc-d{margin-left:0}.rev-head{grid-template-columns:1fr}.hr nav,.based{display:none}.behind .about{margin-left:6vw}.st{display:none}}
 html.lenis,html.lenis body{height:auto}.lenis.lenis-smooth{scroll-behavior:auto!important}.lenis.lenis-stopped{overflow:hidden}
 .btn,.why-bg,.st,.card,.portrait img{backface-visibility:hidden}
 .pic .demo{position:absolute;inset:0;display:block;overflow:hidden;border-radius:inherit}.pic .demo iframe{position:absolute;left:0;top:0;width:1440px;height:900px;border:0;transform-origin:0 0;pointer-events:none}.pic .demo span{position:absolute;right:12px;bottom:12px;padding:7px 12px;border-radius:20px;background:#fff;color:#111;font:12px Geist,sans-serif;opacity:0;transition:.4s}.pic .demo:hover span{opacity:1}
@@ -206,7 +207,7 @@ html.lenis,html.lenis body{height:auto}.lenis.lenis-smooth{scroll-behavior:auto!
  <span class="mono">Based in Viet Nam • Content creator</span>
  <h2 class="serif collab words">Let's Collab</h2>
  <div class="f-row"><div><span class="mono" style="font-size:8px">X / DM</span><div class="h">@huudesign</div></div><a class="btn" href="https://www.facebook.com/HuuTranTube/" target="_blank" rel="noopener"><i><svg viewBox="0 0 16 16" width="14" height="14" aria-hidden="true"><path d="M2 8h11M9 3.5 13.5 8 9 12.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></i>Book a call</a></div>
- <div class="f-main"><div></div><img class="f-por" src="footer.jpg" alt="Huu">
+ <div class="f-main"><div class="f-music"><a class="btn" href="demo/music/"><i><svg viewBox="0 0 16 16" width="14" height="14" aria-hidden="true"><path d="M2 8h11M9 3.5 13.5 8 9 12.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></i>Listen to music with me</a></div><img class="f-por" src="footer.jpg" alt="Huu">
   <div class="f-nav"><span class="mono tag" style="font-size:8px;display:block;margin-bottom:10px">Navigation</span><a href="#works">Works</a><a href="#process">Process</a><a href="#about">About</a><a href="#contact">Contact</a></div></div>
  <div class="f-bot"><a href="#">X/Twitter</a><span class="mono" style="font-size:8px">©2026 Huu &nbsp;&nbsp;&nbsp; @huudesign</span></div>
 </div></footer>
