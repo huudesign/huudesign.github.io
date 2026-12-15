@@ -144,7 +144,7 @@ html.lenis,html.lenis body{height:auto}.lenis.lenis-smooth{scroll-behavior:auto!
  <div class="hero-l">
   <span class="mono tag">Hi, I'm Huu</span>
   <h1 class="serif words">Content Creator</h1>
-  <a class="btn" href="#contact"><i><svg viewBox="0 0 16 16" width="14" height="14" aria-hidden="true"><path d="M2 8h11M9 3.5 13.5 8 9 12.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></i>Work with me</a>
+  <a class="btn" href="https://www.aisalemedia.com/lien-he" target="_blank" rel="noopener"><i><svg viewBox="0 0 16 16" width="14" height="14" aria-hidden="true"><path d="M2 8h11M9 3.5 13.5 8 9 12.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></i>Work with me</a>
  </div>
  <div class="hero-r">
   <p class="words">“I help brands explain their product in videos people actually watch, not another copy-paste ad.”</p>
@@ -215,9 +215,9 @@ html.lenis,html.lenis body{height:auto}.lenis.lenis-smooth{scroll-behavior:auto!
 <script>
 {
 // cards ring
-window.RING_VIDEOS=[1,2,3,4,5,6,7,8].map(i=>'v/t'+i+'.mp4?2');
+window.RING_VIDEOS=[6,7,9,1,2,3,4,5,8,7,9,1,2,3,4,5].map(i=>'v/t'+i+'.mp4?2');
 const ring=document.getElementById('ring'),N=16,R=723.2,VIDS=window.RING_VIDEOS||[];
-const tiles=[];for(let i=0;i<N;i++){const c=document.createElement('div');c.className='card';const v=VIDS[i%Math.max(VIDS.length,1)];if(v)c.innerHTML=`<video src="${v}" muted loop playsinline autoplay preload="metadata"></video>`;else c.style.background=`hsl(0 0% ${70+(i%4)*7}%)`;c.style.transform=`rotateY(${i*360/N}deg) translateZ(-${R}px)`;ring.appendChild(c);tiles.push(c)}
+const tiles=[];for(let i=0;i<N;i++){const c=document.createElement('div');c.className='card';const v=VIDS[i%Math.max(VIDS.length,1)];if(v)c.innerHTML=`<video src="${v}" poster="${v.replace(/\.mp4.*/,'.jpg')}" muted loop playsinline autoplay preload="metadata"></video>`;else c.style.background=`hsl(0 0% ${70+(i%4)*7}%)`;c.style.transform=`rotateY(${i*360/N}deg) translateZ(-${R}px)`;ring.appendChild(c);tiles.push(c)}
 let ang=0,lt=performance.now(),vel=-0.00336,drag=false,px=0,lastMove=0;const BASE=-0.00336,hero=document.querySelector('.hero');
 hero.style.cursor='grab';hero.style.touchAction='pan-y';
 hero.addEventListener('pointerdown',e=>{if(e.target.closest('a'))return;drag=true;px=e.clientX;lastMove=performance.now();hero.style.cursor='grabbing';hero.setPointerCapture(e.pointerId)});
