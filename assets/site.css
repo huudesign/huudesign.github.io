@@ -1081,37 +1081,41 @@ header.hd .wrap {
   max-width: 210px;
 }
 .st {
+  --cach: clamp(24px,4vw,52px); /* khoảng hở với khung đen */
   position: absolute;
+  width: max-content;
   opacity: 0;
   will-change: transform,opacity;
 }
 .st.l {
-  right: calc(100% + 24px);
+  right: calc(100% + var(--cach));
   text-align: right;
-  width: 230px;
 }
 .st.r {
-  left: calc(100% + 24px);
-  width: 230px;
+  left: calc(100% + var(--cach));
 }
 .st b {
   font-family: var(--serif);
   font-weight: 400;
   display: block;
   white-space: nowrap;
-  font-size: 54px;
+  font-size: clamp(30px,calc(9vw - 42px),54px);
   line-height: 1.08;
   letter-spacing: -.03em;
 }
 .st span {
   color: #5c5c59;
   display: block;
+  max-width: min(230px,calc(50vw - 191px - var(--cach) - 12px));
   margin-top: 10px;
   font-family: "Be Vietnam Pro",sans-serif;
   font-size: 14px;
   letter-spacing: 0;
   text-transform: none;
   line-height: 1.5;
+}
+.st.l span {
+  margin-left: auto;
 }
 .why-bg,
 .st {
