@@ -26,6 +26,7 @@
 <script src="assets/lenis.min.js" defer></script>
 <script src="assets/site.js" defer></script>
 <script src="assets/trang-chu.js" defer></script>
+<script src="assets/dang-ky.js" defer></script>
 </head>
 <body>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true">
@@ -172,7 +173,25 @@
   <li><b>Dự án cuối mỗi chuyên đề</b><span class="d">Bạn nộp sản phẩm, được nhận xét, rồi đưa vào portfolio.</span></li>
   <li><b>Mẫu báo giá và cách nhận việc</b><span class="d">Dành cho bạn muốn làm nghề hoặc nhận thêm dự án.</span></li></ul>
  <div class="gia" id="form-dang-ky"><h3>Smart Editor Mastery</h3><p>Học online qua video, có nhóm hỗ trợ và buổi hỏi đáp trực tiếp.</p><div class="tien"><small>Học phí</small>968.000<sup>đ</sup></div><p>Khóa sắp mở. Bạn để lại liên hệ, mình báo lịch mở lớp.</p>
-  <a class="btn" href="https://www.aisalemedia.com/lien-he" target="_blank" rel="noopener"><i><svg width="14" height="14" aria-hidden="true"><use href="#i-mui-ten"/></svg></i>Đăng ký sớm</a></div></div>
+  <form id="form-dk" class="dk" novalidate>
+   <label for="dk-ten">Họ tên</label>
+   <input id="dk-ten" name="name" maxlength="80" autocomplete="name" aria-describedby="dk-ten-loi">
+   <p class="dk-loi" id="dk-ten-loi"></p>
+   <label for="dk-sdt">Số điện thoại (Zalo)</label>
+   <input id="dk-sdt" name="phone" type="tel" inputmode="tel" maxlength="20" autocomplete="tel" aria-describedby="dk-sdt-loi">
+   <p class="dk-loi" id="dk-sdt-loi"></p>
+   <label for="dk-email">Email</label>
+   <input id="dk-email" name="email" type="email" maxlength="120" autocomplete="email" aria-describedby="dk-email-loi">
+   <p class="dk-loi" id="dk-email-loi"></p>
+   <label for="dk-cd">Bạn muốn học dạng video nào? <span>(không bắt buộc)</span></label>
+   <select id="dk-cd" name="chuyen-de"><option value="">Chưa chọn</option><option>Bất động sản</option><option>Talking head</option><option>TVC quảng cáo</option><option>Bán hàng sản phẩm</option></select>
+   <div class="dk-bay" aria-hidden="true"><label for="dk-web">Website</label><input id="dk-web" name="website" tabindex="-1" autocomplete="off"></div>
+   <label class="dk-ok"><input type="checkbox" name="consent" aria-describedby="dk-ok-loi"><span>Mình đồng ý để ASM Digital dùng thông tin này để liên hệ về khóa học, theo <a href="https://www.aisalemedia.com/chinh-sach-bao-mat" target="_blank" rel="noopener">Chính sách bảo mật</a>.</span></label>
+   <p class="dk-loi" id="dk-ok-loi"></p>
+   <button class="btn" type="submit"><i><svg width="14" height="14" aria-hidden="true"><use href="#i-mui-ten"/></svg></i>Đăng ký sớm</button>
+   <p class="dk-tb" role="status"></p>
+  </form>
+  <div class="dk-xong" id="dk-xong" tabindex="-1" hidden><b></b><p>Mình sẽ báo lịch mở lớp qua Zalo hoặc email bạn vừa điền.</p></div></div></div>
 </div></section>
 
 <section id="cau-hoi"><div class="wrap faq">
