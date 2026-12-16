@@ -1,260 +1,201 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="vi">
 <head>
-<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Huu Design — Content Creator</title>
-<link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500&family=Geist+Mono&family=Tinos:ital@0;1&display=swap" rel="stylesheet">
-<style>
-*{box-sizing:border-box;margin:0;padding:0}
-:root{--ink:#0d0d0d;--g:#8b8b8b;--l:#ececec;--w:min(936px,88vw);--serif:"Times New Roman",Tinos,Times,serif;--mono:"Geist Mono",ui-monospace,monospace}
-
-body{font-family:Geist,system-ui,sans-serif;color:var(--ink);background:#fff;-webkit-font-smoothing:antialiased;overflow-x:hidden}
-a{color:inherit;text-decoration:none}
-.wrap{width:var(--w);margin:0 auto}
-.serif{font-family:var(--serif);font-weight:400;letter-spacing:-.02em}
-.mono{font-family:var(--mono);font-size:10px;letter-spacing:.2em;text-transform:uppercase;color:#555}
-.tag::before{content:"";display:inline-block;width:4px;height:4px;background:currentColor;margin-right:7px;vertical-align:middle}
-/* word reveal */
-.words .w{display:inline-block;opacity:.15;transition:opacity .6s}
-.words.in .w{opacity:1}.words .w.dim{color:var(--g)}
-/* buttons */
-.btn{--bg:#0b0b0b;--fg:#fff;--dot:#fff;--dotfg:#0b0b0b;--bd:#0b0b0b;--e:cubic-bezier(.44,0,.56,1);position:relative;display:inline-flex;align-items:center;height:40px;padding:0 16px 0 46px;border-radius:99px;border:1px solid var(--bd);background:var(--bg);color:var(--fg);font-family:var(--serif);font-size:16px;letter-spacing:-.02em;white-space:nowrap;cursor:pointer;transition:background .5s var(--e),color .5s var(--e),border-color .5s var(--e),padding .5s var(--e)}
-.btn i{position:absolute;top:4px;left:4px;width:30px;height:30px;border-radius:50%;display:grid;place-items:center;background:var(--dot);color:var(--dotfg);font-style:normal;font-size:12px;transition:left .5s var(--e),background .5s var(--e),color .5s var(--e)}
-.btn:hover{padding:0 46px 0 16px}.btn:hover i{left:calc(100% - 34px)}
-.btn:hover{--bg:transparent;--fg:#0b0b0b;--dot:#0b0b0b;--dotfg:#fff;--bd:#0b0b0b}
-.btn.light{--bg:transparent;--fg:#0b0b0b;--dot:#0b0b0b;--dotfg:#fff;--bd:#0b0b0b38}
-.btn.light:hover{--bg:#0b0b0b;--fg:#fff;--dot:#fff;--dotfg:#0b0b0b;--bd:#0b0b0b}
-/* header */
-header{position:fixed;inset:0 0 auto;z-index:50;transition:transform .4s}
-header .wrap{display:grid;grid-template-columns:1fr 1fr 1fr;align-items:start;padding-top:18px}
-.logo{font-family:var(--serif);font-size:22px}
-.based{font-family:var(--serif);font-size:12px;color:var(--g);line-height:1.2}.based b{display:block;color:var(--ink);font-weight:400}
-.hr{display:flex;justify-content:flex-end;gap:36px}
-.hr nav a{display:block;font-family:var(--serif);font-size:12px;color:var(--g);line-height:1.25}.hr nav a:hover{color:var(--ink)}
-/* hero */
-.hero{user-select:none;height:100vh;min-height:640px;position:relative;overflow:hidden}
-.ring{position:absolute;top:104px;left:0;right:0;height:230px;perspective:1100px;perspective-origin:50% 50%}
-.ring-in{position:absolute;left:50%;top:50%;width:0;height:0;transform-style:preserve-3d}
-.card{position:absolute;left:-134px;top:-75.5px;width:268px;height:151px;border-radius:4px;backface-visibility:hidden;box-shadow:0 16px 40px rgba(11,11,11,.12);overflow:hidden;background:#ddd}
-.card video{width:100%;height:100%;object-fit:cover;display:block}
-
-@keyframes spin{from{transform:rotateY(0)}to{transform:rotateY(-360deg)}}
-.portrait{position:absolute;left:50%;top:150px;bottom:0;transform:translateX(-50%);width:560px;max-width:100vw;z-index:2;overflow:hidden}
-.portrait img{filter:saturate(.9);width:100%;height:auto;display:block;-webkit-mask:linear-gradient(#000 60%,transparent 98%);mask:linear-gradient(#000 60%,transparent 98%)}
-.portrait .old{width:100%;height:100%;background:radial-gradient(ellipse 34% 22% at 50% 25%,#2a2a2a 60%,transparent 62%),radial-gradient(ellipse 60% 55% at 50% 100%,#e8e8e8 70%,transparent 71%);-webkit-mask:linear-gradient(#000 75%,transparent);mask:linear-gradient(#000 75%,transparent)}
-.portrait .note{position:absolute;top:22%;left:50%;transform:translateX(-50%);font-family:var(--mono);font-size:9px;color:#aaa;letter-spacing:.15em;white-space:nowrap}
-.hero-l{position:absolute;z-index:3;left:calc(50% - var(--w)/2 + 115px);bottom:14vh}
-.hero-l h1{font-size:44px;line-height:1.02;margin:14px 0 22px}
-.hero-r{position:absolute;z-index:3;left:calc(50% + 10px);bottom:9vh;width:230px}
-.hero-r p{font-family:var(--serif);font-size:14px;line-height:1.25}
-.sig{font-family:var(--serif);font-style:italic;font-size:30px;margin-top:22px}
-/* sections */
-section{padding:140px 0}
-.big{font-size:clamp(64px,9vw,130px);line-height:.85}
-/* reviews */
-.rev-head{display:grid;grid-template-columns:auto 1fr auto;gap:40px;align-items:start}
-.rev-head h3{font-size:34px;line-height:1}
-.rev-head .side{font-family:var(--serif);font-size:12px;color:var(--g);width:150px;margin-top:20px}
-.rev-meta{margin:60px 0 18px;padding-bottom:12px;border-bottom:1px solid var(--l)}
-.masonry{columns:3;column-gap:16px}
-.rv{break-inside:avoid;margin-bottom:16px;padding:6px;border:1px solid var(--l);border-radius:10px;opacity:0;transform:translateY(40px);transition:1s cubic-bezier(.2,.7,.2,1)}
-.rv.in{opacity:1;transform:none}
-.rv .in-card{background:#111;color:#eee;border-radius:7px;padding:16px;font-size:14px;line-height:1.45}
-.rv .who{display:flex;gap:10px;align-items:center;margin-bottom:10px}
-.rv .av{width:34px;height:34px;border-radius:50%;background:#444}
-.rv .who b{font-weight:500;display:block}.rv .who small{color:#888}
-.rv .img{border-radius:8px;margin-top:12px;background:linear-gradient(135deg,#333,#555)}
-.rv .stats{display:flex;justify-content:space-between;color:#888;font-size:12px;margin-top:14px}
-/* trusted */
-.pill{display:block;width:max-content;margin:0 auto 22px;border:1px solid var(--l);border-radius:99px;padding:5px 12px}
-.logos{display:flex;flex-wrap:wrap;justify-content:center;gap:8px}
-.logos div{flex:0 0 calc(25% - 6px);height:92px;border-radius:10px;background:#111;color:#fff;display:flex;align-items:center;justify-content:center;gap:12px;font-size:15px;font-weight:500;opacity:0;transform:translateY(20px);transition:.8s}
-.logos i{width:36px;height:36px;border-radius:8px;display:grid;place-items:center;font:700 15px Geist;font-style:normal}
-.logos.in div{opacity:1;transform:none}
-/* why me */
-.why{height:calc(100vh + 1250px);position:relative;background:#f7f7f5}
-.why-stick{position:sticky;top:0;height:100vh;overflow:hidden}
-.why-grid{position:absolute;inset:0;background-image:linear-gradient(rgba(18,17,13,.05) 1px,transparent 1px),linear-gradient(90deg,rgba(18,17,13,.05) 1px,transparent 1px);background-size:24px 24px;-webkit-mask:radial-gradient(50% 55% at 50% 45%,#000 20%,transparent 75%);mask:radial-gradient(50% 55% at 50% 45%,#000 20%,transparent 75%)}
-.why-box{position:absolute;left:50%;top:calc(50% - 311px);width:382px;height:560px;margin-left:-191px}
-.why-bg{position:absolute;inset:0;background:#0b0b0b;transform-origin:50% 50%;will-change:transform}
-.why-card{position:absolute;inset:0;z-index:1;color:#fff;padding:36px 32px;display:flex;flex-direction:column;justify-content:space-between}
-.why-card h2{font-size:44px;line-height:1.05;margin-top:14px}
-.why-foot{display:flex;justify-content:space-between;align-items:end;gap:20px}
-.why-foot .sig{font-size:28px;margin:0}.why-foot p{font-size:14px;line-height:1.4;color:#bbb;text-align:right;max-width:160px}
-.st{position:absolute;opacity:0;will-change:transform,opacity}
-.st.l{right:calc(100% + 24px);text-align:right;width:230px}.st.r{left:calc(100% + 24px);width:230px}
-.st b{font-family:var(--serif);font-weight:400;font-size:80px;line-height:80px;letter-spacing:-3.2px;display:block;white-space:nowrap}
-.st span{font-family:var(--mono);font-size:11px;letter-spacing:1.54px;color:#5c5c59;text-transform:uppercase;display:block;margin-top:10px;line-height:1.4}
-/* how */
-.how-h{display:flex;align-items:center;gap:30px}.how-h::after{content:"";flex:1;height:1px;background:var(--l)}
-.svc{display:grid;grid-template-columns:1fr 1fr;gap:60px;padding:60px 0;border-bottom:1px solid var(--l)}
-.svc-l{display:flex;flex-direction:column;justify-content:space-between}
-.svc-t{display:flex;gap:28px}
-.svc-t .n{font-family:var(--serif);font-size:100px;line-height:.8;color:var(--g);letter-spacing:-.04em}
-.svc-t h3{font-size:34px;line-height:1}
-.svc-d{margin-left:155px;font-size:11px;color:var(--g);line-height:1.5}
-.svc-d .mono{font-size:8px;color:#888;margin-top:12px;line-height:1.9}
-.svc img,.svc .pic{position:relative;overflow:hidden;width:100%;aspect-ratio:3/2;border-radius:2px;object-fit:cover}
-/* behind */
-.behind{height:130vh;position:relative;overflow:hidden;color:#fff;background:#1a1a1a}
-.behind .bg{position:absolute;inset:-10% 0;background:linear-gradient(120deg,#111 0%,#333 45%,#222 100%);filter:grayscale(1)}
-.behind .cnt{position:absolute;inset:0;display:flex;flex-direction:column;justify-content:center}
-.behind .about{font-family:var(--serif);font-size:20px;max-width:330px;line-height:1.25;margin:0 0 40px calc(50% - var(--w)/2 + 320px);color:#ccc}
-.behind h2{font-size:clamp(80px,12vw,170px);line-height:.85;text-align:right;width:var(--w);margin:0 auto}
-.behind .watch{display:block;width:var(--w);margin:20px auto 0;text-align:right}
-/* faq */
-.faq{display:grid;grid-template-columns:1fr 1.15fr;gap:80px}
-.faq h2{font-size:34px;line-height:1;margin:14px 0 40px}
-.faq .ask{font-family:var(--serif);font-size:15px;color:var(--g);margin-bottom:12px}
-.qa{border-bottom:1px solid var(--l);padding:18px 0}
-.qa button{all:unset;cursor:pointer;width:100%;display:flex;justify-content:space-between;font-family:var(--serif);font-size:19px}
-.qa button::after{content:"+";font-family:Geist;font-weight:300}.qa.open button::after{content:"–"}
-.qa .a{display:grid;grid-template-rows:0fr;transition:grid-template-rows .45s}
-.qa.open .a{grid-template-rows:1fr}
-.qa .a p{overflow:hidden;font-size:12px;color:#777;line-height:1.55;padding-top:0}
-.qa.open .a p{padding-top:14px}
-/* footer */
-footer{padding:120px 0 30px}
-.collab{font-size:clamp(80px,13vw,190px);line-height:.85;margin:12px 0 30px}
-.f-row{display:flex;justify-content:space-between;align-items:start}
-.f-row .h{font-family:var(--serif);font-size:18px;margin-top:6px}
-.f-music{position:relative;align-self:stretch}.f-music .btn{position:absolute;left:0;bottom:6px;white-space:nowrap;z-index:2}@media(min-width:1400px){.f-music .btn{left:auto;right:0}}
-.f-main{display:grid;grid-template-columns:60px 1fr 250px;gap:40px;align-items:end}
-.f-por{width:100%;height:auto;display:block;border-radius:4px;-webkit-mask:linear-gradient(#000 80%,transparent);mask:linear-gradient(#000 80%,transparent)}
-.old2{background:radial-gradient(ellipse 30% 22% at 50% 25%,#222 60%,transparent 62%),radial-gradient(ellipse 55% 55% at 50% 100%,#1a1a1a 70%,transparent 71%);-webkit-mask:linear-gradient(#000 85%,transparent);mask:linear-gradient(#000 85%,transparent)}
-.f-nav a{display:block;font-family:var(--serif);font-size:25px;padding:10px 0;border-top:1px solid var(--l)}
-.f-bot{display:flex;justify-content:space-between;margin-top:20px;font-family:var(--serif);font-size:13px}
-@media(max-width:820px){.hero-l{left:6vw}.hero-r{display:none}.masonry{columns:1}.logos{display:flex;flex-wrap:wrap;justify-content:center;gap:8px}.svc,.faq,.f-main{grid-template-columns:1fr}.f-music .btn{position:static}.svc-d{margin-left:0}.rev-head{grid-template-columns:1fr}.hr nav,.based{display:none}.behind .about{margin-left:6vw}.st{display:none}}
-html.lenis,html.lenis body{height:auto}.lenis.lenis-smooth{scroll-behavior:auto!important}.lenis.lenis-stopped{overflow:hidden}
-.btn,.why-bg,.st,.card,.portrait img{backface-visibility:hidden}
-.pic .demo{position:absolute;inset:0;display:block;overflow:hidden;border-radius:inherit}.pic .demo iframe{position:absolute;left:0;top:0;width:1440px;height:900px;border:0;transform-origin:0 0;pointer-events:none}.pic .demo span{position:absolute;right:12px;bottom:12px;padding:7px 12px;border-radius:20px;background:#fff;color:#111;font:12px Geist,sans-serif;opacity:0;transition:.4s}.pic .demo:hover span{opacity:1}
-</style>
-<script src="https://unpkg.com/lenis@1.1.18/dist/lenis.min.js"></script>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Smart Editor Mastery, khóa học edit video cùng Hữu Trần</title>
+<meta name="description" content="Khóa học edit video cùng Hữu Trần. Học nghề trước, để AI tăng tốc sau.">
+<meta name="theme-color" content="#ffffff">
+<!-- Ảnh và lời giới thiệu khi gửi link qua Zalo, Facebook. Đổi tên miền thì sửa các địa chỉ dưới đây. -->
+<meta property="og:type" content="website">
+<meta property="og:locale" content="vi_VN">
+<meta property="og:title" content="Smart Editor Mastery, khóa học edit video cùng Hữu Trần">
+<meta property="og:description" content="Khóa học edit video cùng Hữu Trần. Học nghề trước, để AI tăng tốc sau.">
+<meta property="og:url" content="https://huudesign.github.io/">
+<meta property="og:image" content="https://huudesign.github.io/assets/og.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="assets/favicon.png" type="image/png">
+<link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;800&family=Noto+Serif+Display:ital@0;1&family=Noto+Serif&display=swap">
+<link rel="stylesheet" href="assets/site.css">
+<script>document.documentElement.classList.add('js')</script>
+<script src="assets/lenis.min.js" defer></script>
+<script src="assets/site.js" defer></script>
+<script src="assets/trang-chu.js" defer></script>
 </head>
 <body>
-<header><div class="wrap">
- <a class="logo" href="#">Huu.</a>
- <div class="based">Based in<b>Viet Nam</b></div>
- <div class="hr"><nav><a href="#works">Works</a><a href="#process">Process</a><a href="#about">About</a><a href="#contact">Contact</a></nav><a class="btn light" href="https://www.facebook.com/HuuTranTube/" target="_blank" rel="noopener"><i><svg viewBox="0 0 16 16" width="14" height="14" aria-hidden="true"><path d="M2 8h11M9 3.5 13.5 8 9 12.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></i>Book a call</a></div>
-</div></header>
-
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+ <symbol id="i-mui-ten" viewBox="0 0 16 16"><path d="M2 8h11M9 3.5 13.5 8 9 12.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+ <symbol id="i-xuong" viewBox="0 0 12 12"><path d="M2.5 4.5 6 8l3.5-3.5" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+ <symbol id="i-phat" viewBox="0 0 16 16"><path d="M5 3v10l8-5z" fill="currentColor"/></symbol>
+</svg>
+<header class="hd"><div class="wrap"><div class="thanh">
+ <a class="ten" href="#"><img src="logo-asm.png" width="44" height="44" alt=""><span><b>Hữu Trần</b><small>HUUTRAN.VN</small></span></a>
+ <nav class="mn" id="mn"><a href="#">Trang chủ</a>
+  <div class="xo"><a href="#khoa-hoc">Khóa học <svg width="11" height="11" aria-hidden="true"><use href="#i-xuong"/></svg></a>
+   <div class="xo-b"><div><a href="#khoa-hoc"><small>Level 01</small>Smart Editor Mastery</a><a href="https://www.aisalemedia.com/khoa-hoc#lo-trinh" target="_blank" rel="noopener"><small>Level 02</small>YouTube tự động với AI</a><a href="https://www.aisalemedia.com/khoa-hoc#saleshift" target="_blank" rel="noopener"><small>Level 03</small>SALESHIFT, bán hàng thời đại AI</a></div></div></div>
+  <a href="#gioi-thieu">Mentor</a><a href="portfolio.html">Dự án</a><a href="#cau-hoi">Câu hỏi</a></nav>
+ <div class="ph"><a class="btn" href="#form-dang-ky"><i><svg width="14" height="14" aria-hidden="true"><use href="#i-mui-ten"/></svg></i>Đăng ký sớm</a><button class="mo" type="button" aria-label="Mở menu" aria-expanded="false" aria-controls="mn"><i></i><i></i></button></div>
+</div></div></header>
+<main>
 <div class="hero">
  <div class="ring"><div class="ring-in" id="ring"></div></div>
- <div class="portrait"><img src="portrait-hero.png" alt="Huu"></div>
+ <div class="portrait"><img src="assets/chan-dung.webp" width="854" height="1036" alt="Chân dung Hữu Trần" fetchpriority="high"></div>
+ <div class="hero-b">
  <div class="hero-l">
-  <span class="mono tag">Hi, I'm Huu</span>
-  <h1 class="serif words">Content Creator</h1>
-  <a class="btn" href="https://www.aisalemedia.com/lien-he" target="_blank" rel="noopener"><i><svg viewBox="0 0 16 16" width="14" height="14" aria-hidden="true"><path d="M2 8h11M9 3.5 13.5 8 9 12.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></i>Work with me</a>
+  <span class="mono tag">Hữu Trần, Video Editor</span>
+  <h1 class="serif">Vững nghề Edit. <span>Nhanh nhờ AI.</span></h1>
+  <div class="two"><a class="btn" href="#form-dang-ky"><i><svg width="14" height="14" aria-hidden="true"><use href="#i-mui-ten"/></svg></i>Đăng ký sớm</a><a class="btn light" href="#video"><i><svg width="14" height="14" aria-hidden="true"><use href="#i-mui-ten"/></svg></i>Xem video thực tế</a></div>
  </div>
  <div class="hero-r">
-  <p class="words">“I help brands explain their product in videos people actually watch, not another copy-paste ad.”</p>
-  <div class="sig">Huu</div><span class="mono" style="font-size:8px">@huudesign</span>
+  <p>Khóa học Smart Editor Mastery: tự tay dựng được video chuyên nghiệp, rồi dạy AI làm nhanh phần lặp lại.</p>
+  <div class="sig">Huu</div>
+ </div>
  </div>
 </div>
 
-<section id="works"><div class="wrap">
- <div class="rev-head">
-  <h3 class="serif words">What <span>Projects</span> Say</h3>
-  <h2 class="serif big words">Recent<br>&nbsp;&nbsp;&nbsp;&nbsp;Reviews</h2>
-  <p class="side">Real replies, wins and messages from the projects I've worked with. Tap any review to read it.</p>
- </div>
- <p class="mono tag rev-meta">6 reviews · screenshots from clients</p>
- <div class="masonry" id="masonry"></div>
+<section id="video"><div class="wrap vd">
+ <h2 class="serif words">Từ file thô đến video hoàn chỉnh</h2>
+ <p class="lead">Bên trái là clip quay gốc. Bên phải là bản đã dựng xong.</p>
+ <video src="pf/rawfinal-full.mp4?4" poster="pf/rawfinal.jpg" controls playsinline preload="none" aria-label="So sánh file quay thô và video hoàn chỉnh"></video>
+ <a class="btn to" href="#khoa-hoc"><i><svg width="14" height="14" aria-hidden="true"><use href="#i-mui-ten"/></svg></i>Mình muốn làm được như vậy</a>
 </div></section>
 
-<section style="padding-top:40px"><div class="wrap">
- <span class="mono pill">Tools I master</span>
- <div class="logos" id="logos"></div>
+<section id="van-de"><div class="wrap">
+ <div class="rev-head"><h2 class="serif big words">Bạn có đang<br><span class="thut">gặp cảnh này?</span></h2><p class="side">Nếu thấy mình trong vài dòng dưới đây, khóa học này làm ra cho bạn.</p></div>
+ <div class="masonry">
+  <div class="rv"><div class="in-card"><b>Mất cả buổi cho một video ngắn</b><p>Cắt, căn chữ, chọn nhạc, rồi lại sửa từ đầu.</p></div></div>
+  <div class="rv"><div class="in-card"><b>Video nhìn vẫn nghiệp dư</b><p>Đủ hiệu ứng mà vẫn rối, và bạn không biết nó sai ở đâu.</p></div></div>
+  <div class="rv"><div class="in-card"><b>Có người xem, không có người hỏi</b><p>Mở đầu chưa giữ được người xem, đoạn cuối chưa khiến họ nhắn tin.</p></div></div>
+  <div class="rv"><div class="in-card"><b>Học nhiều mẹo, thiếu cái nền</b><p>Xem hàng chục video hướng dẫn, mỗi lần dựng lại như bắt đầu từ số 0.</p></div></div>
+  <div class="rv"><div class="in-card"><b>Quay rồi mà không kịp dựng</b><p>Clip nằm trong máy hàng tuần, kênh thì lâu lâu mới có video mới.</p></div></div>
+  <div class="rv"><div class="in-card"><b>AI làm ra video giống hệt người khác</b><p>Bạn chưa biết chỉ cho AI phong cách của mình, cũng chưa biết sửa khi nó làm sai.</p></div></div></div>
+ <p class="ket">Đổi phần mềm không giải quyết được. Bạn cần một cái nền vững và một quy trình.</p>
 </div></section>
 
 <div class="why" id="why"><div class="why-stick">
  <div class="why-grid"></div>
  <div class="why-box">
-  <div class="st l" style="top:0"><b data-n="20">0</b><span>Brands and projects I have worked with</span></div>
-  <div class="st l" style="top:170px"><b data-n="500" data-s="K+">0</b><span>Total views on my videos</span></div>
-  <div class="st r" style="top:310px"><b data-n="10" data-s="K+" data-d="1">0</b><span>Followers</span></div>
-  <div class="st r" style="top:470px"><b data-n="100" data-s="+">0</b><span>Videos posted since 2025</span></div>
+  <div class="st l"><b>Kể chuyện</b><span>Biết video nói với ai, giữ lại điều gì và bỏ đi điều gì.</span></div>
+  <div class="st l"><b>Nhịp dựng</b><span>Cắt đúng lúc. Nhanh ở chỗ cần nhanh, lặng ở chỗ cần lặng.</span></div>
+  <div class="st r"><b>Âm thanh</b><span>Tiếng động khớp vật thể, nhạc nhường chỗ cho lời nói.</span></div>
+  <div class="st r"><b>Màu và chữ</b><span>Màu thống nhất, chữ chuyển động để người xem hiểu nhanh hơn.</span></div>
   <div class="why-bg" id="whyBg"></div>
   <div class="why-card">
-   <div><span class="mono tag" style="color:#ccc">Why me</span><h2 class="serif">Videos that make<br>products click</h2></div>
-   <div class="why-foot"><div><div class="sig">Huu</div><span class="mono" style="font-size:9px;color:#999">@huudesign</span></div><p>Every video starts with the product, gets explained in plain words, and ships ready for the feed.</p></div>
+   <div><h2 class="serif">Nghề trước,<br>AI sau.</h2></div>
+   <div class="why-foot"><div class="sig">Huu</div><p>AI làm nhanh phần lặp lại. Gu, nhịp và câu chuyện vẫn do bạn quyết định.</p></div>
   </div>
  </div>
+ <div class="nghe-m"><div><b>Kể chuyện</b><p>Biết video nói với ai, giữ lại điều gì và bỏ đi điều gì.</p></div>
+  <div><b>Nhịp dựng</b><p>Cắt đúng lúc. Nhanh ở chỗ cần nhanh, lặng ở chỗ cần lặng.</p></div>
+  <div><b>Âm thanh</b><p>Tiếng động khớp vật thể, nhạc nhường chỗ cho lời nói.</p></div>
+  <div><b>Màu và chữ</b><p>Màu thống nhất, chữ chuyển động để người xem hiểu nhanh hơn.</p></div></div>
 </div></div>
 
-<section id="process"><div class="wrap">
- <div class="how-h"><span class="mono tag">How I work</span></div>
- <div id="svcs"></div>
+<section id="khoa-hoc"><div class="wrap">
+ <h2 class="h-sec">Mỗi kỹ năng học qua 3 bước</h2>
+ <div class="buoc">
+ <div class="lv"><span class="n">Bước 1</span><h3>Hiểu và tự tay làm</h3><ul><li>Dựng trên CapCut từ thao tác đầu tiên. Bạn biết thế nào là một video tốt, và vì sao.</li></ul></div>
+ <div class="lv"><span class="n">Bước 2</span><h3>Để AI hỗ trợ</h3><ul><li>Kịch bản, giọng đọc, nhạc, cảnh quay và chữ động, làm bằng câu lệnh. Không cần biết lập trình.</li></ul></div>
+ <div class="lv"><span class="n">Bước 3</span><h3>Đóng gói thành Skill</h3><ul><li>Dạy AI phong cách và quy trình của bạn. Lần sau đưa file vào, ra lệnh, rồi duyệt và sửa.</li></ul></div></div>
+ <div class="ts"><div><h3>Trước khóa học</h3><p>Dựng theo cảm tính, sửa mãi chưa ưng.</p><p>Mỗi video lại làm từ đầu.</p><p>Dùng AI theo kiểu thử may rủi.</p><p>Chưa có sản phẩm để đưa khách xem.</p></div>
+ <div><h3>Sau khóa học</h3><p>Nhìn một video và biết cần sửa chỗ nào.</p><p>Có mẫu dựng và quy trình của riêng mình.</p><p>Giao đúng việc cho AI, kiểm soát được kết quả.</p><p>Có portfolio theo chuyên đề bạn chọn.</p></div></div>
 </div></section>
 
-<div class="behind" id="about">
- <div class="bg" id="bbg"></div>
- <div class="cnt">
-  <p class="mono tag" style="color:#aaa;margin-left:calc(50% - var(--w)/2 + 320px);margin-bottom:14px">About me</p>
-  <p class="about words">“Câu chuyện của sếp ở đây — bắt đầu từ đâu, và giờ đang làm nội dung cho những thương hiệu nào.”</p>
-  <h2 class="serif words">Behind<br>The Camera</h2>
-  <a class="watch" href="#"><span class="btn light"><i>▶</i>Watch my story</span></a>
+<section id="chuyen-de"><div class="wrap">
+ <h2 class="h-sec">Chọn đúng dạng video bạn cần làm</h2><p class="lead">Học xong phần nền tảng, bạn vào thẳng chuyên đề của mình. Không phải học hết cả bốn.</p>
+ <div class="svc" id="cd-1"><div class="svc-l"><div class="svc-t"><span class="n">01.</span><h3 class="serif">Bất động<br><span>sản</span></h3></div><div class="svc-d"><p>Cho sale, sàn và chủ đầu tư cần video dự án ra khách.</p><ul><li>Biến ảnh phối cảnh thành cảnh quay</li><li><b>Motion Graphic</b>: bản đồ, tuyến đường, số liệu dự án</li><li>Người dẫn, chữ và thẻ thông số</li></ul></div></div>
+  <div class="pic vuong"><video src="pf/cd-tower.mp4" poster="pf/cd-tower.jpg" muted loop playsinline preload="none" data-auto aria-label="Video mẫu Bất động sản"></video></div></div>
+ <div class="svc" id="cd-2"><div class="svc-l"><div class="svc-t"><span class="n">02.</span><h3 class="serif">Talking<br><span>head</span></h3></div><div class="svc-d"><p>Cho người làm thương hiệu cá nhân, chuyên gia và người dẫn.</p><ul><li>Cắt nhịp nói, zoom nhấn đúng câu</li><li><b>Motion Graphic</b>: chữ, icon, biểu đồ minh họa lời nói</li><li>Phụ đề và chữ sau lưng người nói</li><li>Một buổi quay, ra nhiều video</li></ul></div></div>
+  <div class="pic"><video src="pf/cd-talking.mp4" poster="pf/cd-talking.jpg" muted loop playsinline preload="none" data-auto aria-label="Video mẫu Talking head"></video></div></div>
+ <div class="svc" id="cd-3"><div class="svc-l"><div class="svc-t"><span class="n">03.</span><h3 class="serif">TVC<br><span>quảng cáo</span></h3></div><div class="svc-d"><p>Cho doanh nghiệp, agency và người làm marketing.</p><ul><li>Từ hồ sơ công ty thành kịch bản</li><li><b>Motion Graphic</b>: logo, chữ và số liệu chuyển động</li><li>Một bản ngang, nhiều bản dọc để chạy quảng cáo</li></ul></div></div>
+  <div class="pic ngang"><video src="pf/gomax.mp4" poster="pf/gomax.jpg" muted loop playsinline preload="none" data-auto aria-label="Video mẫu TVC quảng cáo"></video></div></div>
+ <div class="svc" id="cd-4"><div class="svc-l"><div class="svc-t"><span class="n">04.</span><h3 class="serif">Bán hàng<br><span>sản phẩm</span></h3></div><div class="svc-d"><p>Cho chủ shop và người làm affiliate.</p><ul><li>Hook, cận cảnh, chữ công dụng</li><li>Người dẫn AI giới thiệu sản phẩm</li><li>Một sản phẩm, nhiều góc video</li></ul></div></div>
+  <div class="pic"><video src="pf/cd-banhang.mp4" poster="pf/cd-banhang.jpg" muted loop playsinline preload="none" data-auto aria-label="Video mẫu Bán hàng sản phẩm"></video></div></div>
+</div></section>
+
+<section id="cong-cu"><div class="wrap">
+ <h2 class="serif">Công cụ mình dùng hằng ngày</h2>
+ <ul class="logos">
+  <li><img src="assets/logo/premiere-pro.svg" width="34" height="34" alt="">Premiere Pro</li>
+  <li><img src="assets/logo/final-cut-pro.webp" width="34" height="34" alt="">Final Cut Pro</li>
+  <li><img src="assets/logo/after-effects.svg" width="34" height="34" alt="">After Effects</li>
+  <li><img src="assets/logo/photoshop.svg" width="34" height="34" alt="">Photoshop</li>
+  <li><img src="assets/logo/capcut.svg" width="34" height="34" alt="">CapCut</li>
+  <li><img src="assets/logo/claude.svg" width="34" height="34" alt="">Claude</li>
+  <li><img src="assets/logo/chatgpt.svg" width="34" height="34" alt="">ChatGPT</li>
+  <li><img src="assets/logo/gemini.svg" width="34" height="34" alt="">Gemini</li>
+  <li><img src="assets/logo/antigravity.svg" width="34" height="34" alt="">Google Antigravity</li>
+  <li><img src="assets/logo/canva.svg" width="34" height="34" alt="">Canva</li>
+ </ul>
+</div></section>
+
+<section class="mt" id="gioi-thieu"><div class="mt-g">
+ <figure class="mt-a"><img src="mentor.jpg?5" width="1080" height="1080" alt="Hữu Trần"></figure>
+ <div class="mt-n"><p class="mt-k">Về mentor</p>
+  <h2 class="serif">Người đứng<br><em>sau khung hình</em></h2>
+  <p>Mình là Hữu Trần, video editor và graphic designer. Hiện mình là Co-Founder của ASM Digital, làm hình ảnh và video cho thương hiệu.</p>
+  <p>Mọi quy trình trong khóa học đều là thứ mình đang dùng để làm video mỗi ngày.</p>
+  <a class="mt-l" href="portfolio.html">Xem profile chi tiết <svg width="16" height="16" aria-hidden="true"><use href="#i-mui-ten"/></svg></a></div>
+</div></section>
+
+<section id="nhan-xet"><div class="wrap">
+ <div class="rev-head"><h3 class="serif">Học viên<br><span class="xam">nói gì</span><br>về khóa</h3>
+ <h2 class="serif big">Nhận xét<br><span class="thut xam">gần đây</span></h2>
+ <p class="side">Video và tin nhắn của những học viên đã học Smart Editor Mastery.</p></div>
+ <div class="nx" id="nx"></div>
+</div></section>
+
+<section id="ket-qua"><div class="wrap">
+ <div class="rev-head"><h3 class="serif">Học viên<br><span class="xam">đạt được</span><br>sau khóa</h3>
+ <h2 class="serif big">Kết quả<br><span class="thut xam">sau khóa học</span></h2>
+ <p class="side">Kết quả của một số học viên sau khóa học: video tự dựng, kênh và công việc.</p></div>
+ <div class="nx" id="kq"></div>
+</div></section>
+
+<section id="hop-voi-ai"><div class="wrap fit">
+ <div><h3>Khóa này dành cho bạn nếu</h3><p>Bạn mới bắt đầu và muốn học edit đúng từ gốc.</p><p>Bạn bán hàng hoặc làm nội dung, cần ra video đều mà vẫn chỉn chu.</p><p>Bạn đã biết dựng và muốn đưa AI vào quy trình.</p><p>Bạn muốn nhận việc edit và cần portfolio.</p></div>
+ <div><h3>Chưa phù hợp nếu</h3><p>Bạn chỉ muốn bấm một nút là có video, không cần hiểu cách dựng.</p><p>Bạn cần học dựng phim điện ảnh hoặc kỹ xảo chuyên sâu.</p><p>Bạn chưa có thời gian làm bài tập và sửa bài.</p></div>
+</div></section>
+
+<section class="kh" id="dang-ky"><div class="wrap">
+ <h2 class="h-sec">Bạn nhận được gì</h2>
+ <div class="nhan"><ul>
+  <li><b>Nền tảng và 4 chuyên đề</b><span class="d">Bài ngắn, mỗi bài một kỹ năng, có file để làm theo.</span></li>
+  <li><b>Skill AI mẫu cho từng chuyên đề</b><span class="d">Cài vào máy, dùng ngay, rồi chỉnh lại theo phong cách của bạn.</span></li>
+  <li><b>Template CapCut và bộ câu lệnh mẫu</b><span class="d">Dùng cho kịch bản, hook, cảnh quay AI và caption.</span></li>
+  <li><b>Thư viện hiệu ứng âm thanh, chữ động, màu</b><span class="d">Dùng được cho video thương mại.</span></li>
+  <li><b>Dự án cuối mỗi chuyên đề</b><span class="d">Bạn nộp sản phẩm, được nhận xét, rồi đưa vào portfolio.</span></li>
+  <li><b>Mẫu báo giá và cách nhận việc</b><span class="d">Dành cho bạn muốn làm nghề hoặc nhận thêm dự án.</span></li></ul>
+ <div class="gia" id="form-dang-ky"><h3>Smart Editor Mastery</h3><p>Học online qua video, có nhóm hỗ trợ và buổi hỏi đáp trực tiếp.</p><div class="tien"><small>Học phí</small>968.000<sup>đ</sup></div><p>Khóa sắp mở. Bạn để lại liên hệ, mình báo lịch mở lớp.</p>
+  <a class="btn" href="https://www.aisalemedia.com/lien-he" target="_blank" rel="noopener"><i><svg width="14" height="14" aria-hidden="true"><use href="#i-mui-ten"/></svg></i>Đăng ký sớm</a></div></div>
+</div></section>
+
+<section id="cau-hoi"><div class="wrap faq">
+ <div><h2 class="serif words">Câu hỏi<br>thường gặp</h2><p class="ask">Chưa thấy câu bạn cần?</p><a class="btn" href="https://www.facebook.com/HuuTranTube/" target="_blank" rel="noopener"><i><svg width="14" height="14" aria-hidden="true"><use href="#i-mui-ten"/></svg></i>Nhắn cho mình</a></div>
+ <div id="faq">
+  <div class="qa open"><h3><button type="button" aria-expanded="true" aria-controls="tl-1">Chưa biết gì về edit có học được không?</button></h3><div class="a" id="tl-1"><p>Được. Khóa bắt đầu từ những thao tác đầu tiên trên CapCut, bạn tự tay dựng được video rồi mới dùng đến AI.</p></div></div>
+  <div class="qa"><h3><button type="button" aria-expanded="false" aria-controls="tl-2">Có AI rồi, sao còn phải học dựng tay?</button></h3><div class="a" id="tl-2"><p>AI làm nhanh, nhưng không biết video của bạn cần nhanh hay chậm, giữ hay bỏ cảnh nào. Hiểu nghề thì bạn mới sửa được và ra đúng ý mình.</p></div></div>
+  <div class="qa"><h3><button type="button" aria-expanded="false" aria-controls="tl-3">Có phải học hết cả 4 chuyên đề không?</button></h3><div class="a" id="tl-3"><p>Không. Học xong phần nền tảng, bạn chọn chuyên đề mình cần trước.</p></div></div>
+  <div class="qa"><h3><button type="button" aria-expanded="false" aria-controls="tl-4">Cần phần mềm gì?</button></h3><div class="a" id="tl-4"><p>Khóa học dùng CapCut, Canva, ChatGPT, Claude, Gemini và Photoshop. Một số công cụ có gói trả phí riêng.</p></div></div>
+  <div class="qa"><h3><button type="button" aria-expanded="false" aria-controls="tl-5">Khi nào mở đăng ký?</button></h3><div class="a" id="tl-5"><p>Khóa sắp mở. Bạn để lại liên hệ, mình báo lịch ngay khi mở lớp.</p></div></div>
+  <div class="qa"><h3><button type="button" aria-expanded="false" aria-controls="tl-6">Học phí bao nhiêu?</button></h3><div class="a" id="tl-6"><p>968.000đ cho cả khóa, gồm phần nền tảng và 4 chuyên đề.</p></div></div>
+  <div class="qa"><h3><button type="button" aria-expanded="false" aria-controls="tl-7">Máy yếu có học được không?</button></h3><div class="a" id="tl-7"><p>Phần CapCut chạy được trên máy phổ thông. Phần Skill tự động cần máy tính, có bài hướng dẫn cài từng bước.</p></div></div>
+  <div class="qa"><h3><button type="button" aria-expanded="false" aria-controls="tl-8">Mình muốn thuê làm video thì sao?</button></h3><div class="a" id="tl-8"><p>Bạn gửi sản phẩm, mục tiêu và video mẫu bạn thích. Mình sẽ phản hồi hướng làm, thời gian và chi phí.</p></div></div>
  </div>
-</div>
-
-<section><div class="wrap faq">
- <div><span class="mono tag">FAQ</span><h2 class="serif words">Questions brands<br>usually ask</h2>
-  <p class="ask">Can't find what<br>you're looking for?</p><a class="btn" href="#contact"><i><svg viewBox="0 0 16 16" width="14" height="14" aria-hidden="true"><path d="M2 8h11M9 3.5 13.5 8 9 12.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></i>DM me</a></div>
- <div id="faq"></div>
 </div></section>
+</main>
 
-<footer id="contact"><div class="wrap">
- <span class="mono">Based in Viet Nam • Content creator</span>
- <h2 class="serif collab words">Let's Collab</h2>
- <div class="f-row"><div><span class="mono" style="font-size:8px">X / DM</span><div class="h">@huudesign</div></div><a class="btn" href="https://www.facebook.com/HuuTranTube/" target="_blank" rel="noopener"><i><svg viewBox="0 0 16 16" width="14" height="14" aria-hidden="true"><path d="M2 8h11M9 3.5 13.5 8 9 12.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></i>Book a call</a></div>
- <div class="f-main"><div class="f-music"><a class="btn" href="demo/music/"><i><svg viewBox="0 0 16 16" width="14" height="14" aria-hidden="true"><path d="M2 8h11M9 3.5 13.5 8 9 12.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></i>Listen to music with me</a></div><img class="f-por" src="footer.jpg" alt="Huu">
-  <div class="f-nav"><span class="mono tag" style="font-size:8px;display:block;margin-bottom:10px">Navigation</span><a href="#works">Works</a><a href="#process">Process</a><a href="#about">About</a><a href="#contact">Contact</a></div></div>
- <div class="f-bot"><a href="#">X/Twitter</a><span class="mono" style="font-size:8px">©2026 Huu &nbsp;&nbsp;&nbsp; @huudesign</span></div>
+<footer id="lien-he"><div class="wrap">
+ <h2 class="serif collab words">Bắt đầu nhé</h2>
+ <div class="f-row"><p class="lead">Dựng video đầu tiên thật chuyên nghiệp, rồi làm video thứ một trăm nhanh hơn.</p><a class="btn" href="#form-dang-ky"><i><svg width="14" height="14" aria-hidden="true"><use href="#i-mui-ten"/></svg></i>Đăng ký sớm</a></div>
+ <div class="f-main"><div class="f-music"><a class="btn" href="demo/music/"><i><svg width="14" height="14" aria-hidden="true"><use href="#i-mui-ten"/></svg></i>Nghe nhạc cùng mình</a></div><img class="f-por" src="footer.jpg" width="780" height="693" loading="lazy" alt="Hữu Trần">
+  <div class="f-nav"><a href="#khoa-hoc">Khóa học</a><a href="#gioi-thieu">Về Hữu Trần</a><a href="portfolio.html">Portfolio</a><a href="https://www.facebook.com/HuuTranTube/" target="_blank" rel="noopener">Facebook</a></div></div>
+ <div class="f-bot"><span>Hữu Trần</span><span>© 2026 Huu Design</span></div>
 </div></footer>
-
-<script>
-{
-// cards ring
-window.RING_VIDEOS=[6,7,9,1,2,3,4,5,8,7,9,1,2,3,4,5].map(i=>'v/t'+i+'.mp4?2');
-const ring=document.getElementById('ring'),N=16,R=723.2,VIDS=window.RING_VIDEOS||[];
-const tiles=[];for(let i=0;i<N;i++){const c=document.createElement('div');c.className='card';const v=VIDS[i%Math.max(VIDS.length,1)];if(v)c.innerHTML=`<video src="${v}" poster="${v.replace(/\.mp4.*/,'.jpg')}" muted loop playsinline autoplay preload="metadata"></video>`;else c.style.background=`hsl(0 0% ${70+(i%4)*7}%)`;c.style.transform=`rotateY(${i*360/N}deg) translateZ(-${R}px)`;ring.appendChild(c);tiles.push(c)}
-let ang=0,lt=performance.now(),vel=-0.00336,drag=false,px=0,lastMove=0;const BASE=-0.00336,hero=document.querySelector('.hero');
-hero.style.cursor='grab';hero.style.touchAction='pan-y';
-hero.addEventListener('pointerdown',e=>{if(e.target.closest('a'))return;drag=true;px=e.clientX;lastMove=performance.now();hero.style.cursor='grabbing';hero.setPointerCapture(e.pointerId)});
-hero.addEventListener('pointermove',e=>{if(!drag)return;const now=performance.now(),dx=e.clientX-px,dt=Math.max(now-lastMove,1);ang+=dx*0.12;vel=dx*0.12/dt;px=e.clientX;lastMove=now});
-const up=()=>{if(!drag)return;drag=false;hero.style.cursor='grab'};hero.addEventListener('pointerup',up);hero.addEventListener('pointercancel',up);
-(function spin(t){const dt=t-lt;lt=t;if(!drag){vel+=(BASE-vel)*Math.min(dt*0.0025,1);ang+=vel*dt}ring.style.transform=`translateZ(${R/2}px) rotateY(${ang}deg)`;tiles.forEach((c,i)=>{const a=((i*360/N+ang)%360+360)%360;c.style.visibility=(a>100&&a<260)?'hidden':'visible'});requestAnimationFrame(spin)})(lt);
-// split words
-document.querySelectorAll('.words').forEach(el=>{let k=0;const walk=n=>{[...n.childNodes].forEach(ch=>{if(ch.nodeType==3){const f=document.createDocumentFragment();ch.textContent.split(/(\s+)/).forEach(t=>{if(!t)return;if(/^\s+$/.test(t))f.append(t);else{const s=document.createElement('span');s.className='w'+(k%2?' dim':'');if(!el.matches('p,.collab,h1'))s.className='w'+(k>0&&k%2?' dim':'');if(el.matches('p,h1,.collab'))s.className='w';s.textContent=t;s.style.transitionDelay=k*60+'ms';k++;f.append(s)}});ch.replaceWith(f)}else if(ch.nodeName!='BR')walk(ch)})};walk(el)});
-// reviews
-const rv=[['Client A','@client_a','This video is fire 🔥\n\nThanks, love how you broke down the product. Time to get started!',220],['Brand B','@brand_b','This took longer than expected due to the tons of talented submissions.\n\n1st up: @huudesign',300],['Huu','@huudesign','Just won the campaign and hit #1 on the leaderboard! Biggest win of my creator journey so far.',260],['Partner C','@partner_c','Winners are live. Congrats, more to come',340],['Agency D','@agency_d','You are welcome — congrats!',180],['Client E','Telegram','Sounds great and can\'t wait to get this going! Can you send me your email?',240]];
-masonry.innerHTML=rv.map(r=>`<div class="rv"><div class="in-card"><div class="who"><div class="av"></div><div><b>${r[0]}</b><small>${r[1]}</small></div><span style="margin-left:auto">𝕏</span></div><div style="white-space:pre-line">${r[2]}</div><div class="img" style="height:${r[3]}px"></div><div class="stats"><span>💬 44</span><span>🔁 6</span><span>♡ 167</span><span>📊 3.8K</span></div></div></div>`).join('');
-// logos
-logos.innerHTML=[['Premiere Pro','Pr','#00005B','#9999FF'],['Final Cut Pro','▶','linear-gradient(135deg,#1c1c1e,#4a4a4f)','#fff'],['After Effects','Ae','#00005B','#D291FF'],['Photoshop','Ps','#001E36','#31A8FF'],['CapCut','✂','#fff','#000'],['Claude','✳','#D97757','#fff'],['ChatGPT','✺','#fff','#000'],['Gemini','✦','linear-gradient(135deg,#4285F4,#9B72CB,#D96570)','#fff'],['Google Antigravity','A','linear-gradient(135deg,#1a73e8,#34a853)','#fff'],['Canva','C','linear-gradient(135deg,#00C4CC,#7D2AE8)','#fff']].map((b,i)=>`<div style="transition-delay:${i*50}ms"><i style="background:${b[2]};color:${b[3]}">${b[1]}</i>${b[0]}</div>`).join('');
-// services
-const sv=[['Video','Content','You send the brief and the product. I write the script, record it on camera, edit it, and post it — then share the numbers with you.','• Brief & research &nbsp;• Script &nbsp;• Shoot & edit<br>• Publish & report','#2a2433,#4b3b5c'],['Threads &','Solo Posts','Threads and single posts that break a product, a campaign or an update down in plain words, written in my own voice for my audience.','• Threads &nbsp;• Solo posts<br>• Launch & update posts','#3b3226,#7a5a35'],['Spaces &','Images','I host live sessions and AMAs to talk a project through with the community, and make image posts for announcements and campaigns.','• Live & AMAs &nbsp;• Image posts<br>• Announcements','#2d2620,#6b4a2b'],['UX/UI','Design','I design apps and websites end to end: user flows, wireframes, interactive prototypes and polished UI with motion that feels alive.','• User flows &nbsp;• Wireframes<br>• Prototypes &nbsp;• UI & motion','#1f2a26,#4a6355','demo/ux/']];
-svcs.innerHTML=sv.map((s,i)=>`<div class="svc"><div class="svc-l"><div class="svc-t"><span class="n">0${i+1}.</span><h3 class="serif">${s[0]}<br><span style="color:var(--g)">${s[1]}</span></h3></div><div class="svc-d"><p>${s[2]}</p><p class="mono">${s[3]}</p></div></div><div class="pic" style="background:linear-gradient(135deg,${s[4]})">${s[5]?`<a class="demo" href="${s[5]}" target="_blank"><iframe src="${s[5]}" loading="lazy" tabindex="-1"></iframe><span>Open live demo ↗</span></a>`:''}</div></div>`).join('');
-function fitDemo(){document.querySelectorAll('.pic .demo').forEach(a=>{const f=a.querySelector('iframe'),k=Math.max(a.clientWidth/1440,a.clientHeight/900);f.style.transform=`scale(${k})`})}fitDemo();addEventListener('resize',fitDemo);
-
-// faq
-const fq=[['What kind of content do you make?','Videos first: product explainers, how-tos and campaign videos. I also write threads and posts, host live sessions, make image posts, and help manage campaigns and communities.'],['Which brands have you worked with?','20+ brands and projects so far — list them here.'],['How does a video project work?','You share the brief, the product and any key points. I research it, write the script, record and edit, then publish. After it goes live I send you the link and how it\'s performing.'],['How many people will see it?','My videos have passed 500K views in total. Every video lives on my account, in front of my followers.'],['How long does it take, and what does it cost?','It depends on the brief and the format. Send me yours and I\'ll reply with a timeline and a price.']];
-faq.innerHTML=fq.map((q,i)=>`<div class="qa${i?'':' open'}"><button>${q[0]}</button><div class="a"><p>${q[1]}</p></div></div>`).join('');
-faq.onclick=e=>{const b=e.target.closest('button');if(b)b.parentElement.classList.toggle('open')};
-// reveal
-const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.15});
-document.querySelectorAll('.words,.rv,.logos').forEach(el=>io.observe(el));
-// count
-const count=el=>{if(el.done)return;el.done=1;const n=+el.dataset.n,s=el.dataset.s||'',d=+(el.dataset.d||0);let t0;const f=t=>{t0??=t;const p=Math.min((t-t0)/1200,1),v=n*(1-Math.pow(1-p,3));el.textContent=(d?v.toFixed(d):Math.round(v))+s;p<1&&requestAnimationFrame(f)};requestAnimationFrame(f)};
-// scroll fx
-let lastY=0;const hdr=document.querySelector('header');
-const onS=()=>{const y=scrollY;hdr.style.transform=y>lastY&&y>200?'translateY(-110%)':'none';lastY=y;
- const w=document.getElementById('why'),r=w.getBoundingClientRect(),p=Math.min(Math.max(-r.top/(r.height-innerHeight),0),1),cl=x=>Math.min(Math.max(x,0),1),ez=x=>1-Math.pow(1-x,3);
- whyBg.style.transform=`scale(${10-9*ez(cl((p-0.05)/0.15))})`;
- document.querySelectorAll('.st').forEach((s,i)=>{const t=ez(cl((p-(0.22+i*0.1))/0.07)),dir=s.classList.contains('l')?-1:1;s.style.opacity=t;s.style.transform=`translate(${dir*200*(1-t)}px,${200*(1-t)}px)`;if(t>0.5)count(s.querySelector('b'))});
- const b=document.getElementById('about').getBoundingClientRect();bbg.style.transform=`translateY(${b.top*-.12}px)`;};
-addEventListener('scroll',onS,{passive:true});
-if(window.Lenis){const lenis=new Lenis({duration:1.15,easing:t=>Math.min(1,1.001-Math.pow(2,-10*t)),smoothWheel:true});lenis.on('scroll',onS);(function raf(t){lenis.raf(t);requestAnimationFrame(raf)})(0);document.querySelectorAll('a[href^="#"]').forEach(a=>a.addEventListener('click',e=>{const id=a.getAttribute('href');if(id.length>1&&document.querySelector(id)){e.preventDefault();lenis.scrollTo(id,{offset:0})}}))}addEventListener('resize',onS);onS();
-}
-</script>
 </body>
 </html>

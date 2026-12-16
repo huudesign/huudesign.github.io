@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Portfolio video của Hữu Trần</title>
+<meta name="description" content="Video bất động sản, quảng cáo, motion graphics, phim tài liệu và âm nhạc do Hữu Trần thực hiện.">
+<meta name="theme-color" content="#ffffff">
+<!-- Ảnh và lời giới thiệu khi gửi link qua Zalo, Facebook. Đổi tên miền thì sửa các địa chỉ dưới đây. -->
+<meta property="og:type" content="website">
+<meta property="og:locale" content="vi_VN">
+<meta property="og:title" content="Portfolio video của Hữu Trần">
+<meta property="og:description" content="Video bất động sản, quảng cáo, motion graphics, phim tài liệu và âm nhạc do Hữu Trần thực hiện.">
+<meta property="og:url" content="https://huudesign.github.io/portfolio.html">
+<meta property="og:image" content="https://huudesign.github.io/assets/og.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="assets/favicon.png" type="image/png">
+<link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;800&family=Noto+Serif+Display:ital@0;1&family=Noto+Serif&display=swap">
+<link rel="stylesheet" href="assets/site.css">
+<script>document.documentElement.classList.add('js')</script>
+<script src="assets/lenis.min.js" defer></script>
+<script src="assets/site.js" defer></script>
+<script src="assets/portfolio.js" defer></script>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+ <symbol id="i-mui-ten" viewBox="0 0 16 16"><path d="M2 8h11M9 3.5 13.5 8 9 12.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+ <symbol id="i-xuong" viewBox="0 0 12 12"><path d="M2.5 4.5 6 8l3.5-3.5" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+ <symbol id="i-phat" viewBox="0 0 16 16"><path d="M5 3v10l8-5z" fill="currentColor"/></symbol>
+</svg>
+<header class="hd"><div class="wrap"><div class="thanh">
+ <a class="ten" href="./"><img src="logo-asm.png" width="44" height="44" alt=""><span><b>Hữu Trần</b><small>HUUTRAN.VN</small></span></a>
+ <nav class="mn" id="mn"><a href="./">Trang chủ</a>
+  <div class="xo"><a href="./#khoa-hoc">Khóa học <svg width="11" height="11" aria-hidden="true"><use href="#i-xuong"/></svg></a>
+   <div class="xo-b"><div><a href="./#khoa-hoc"><small>Level 01</small>Smart Editor Mastery</a><a href="https://www.aisalemedia.com/khoa-hoc#lo-trinh" target="_blank" rel="noopener"><small>Level 02</small>YouTube tự động với AI</a><a href="https://www.aisalemedia.com/khoa-hoc#saleshift" target="_blank" rel="noopener"><small>Level 03</small>SALESHIFT, bán hàng thời đại AI</a></div></div></div>
+  <a href="./#gioi-thieu">Mentor</a><a href="portfolio.html" class="on" aria-current="page">Dự án</a><a href="./#cau-hoi">Câu hỏi</a></nav>
+ <div class="ph"><a class="btn" href="./#form-dang-ky"><i><svg width="14" height="14" aria-hidden="true"><use href="#i-mui-ten"/></svg></i>Đăng ký sớm</a><button class="mo" type="button" aria-label="Mở menu" aria-expanded="false" aria-controls="mn"><i></i><i></i></button></div>
+</div></div></header>
+<main><section id="portfolio"><div class="wide">
+ <div class="pf-head"><h1 class="serif big">Portfolio</h1><p class="lead">Bất động sản, quảng cáo, motion graphics, phim tài liệu và âm nhạc. Bấm vào từng video để xem đoạn trích có tiếng.</p></div>
+ <div class="flt" id="flt" role="group" aria-label="Lọc portfolio"></div>
+ <div class="pf" id="pf"></div>
+ <div class="also"><span>Ngoài video, mình còn thiết kế UX/UI và nguyên mẫu tương tác.</span><a class="btn light" href="demo/ux/" target="_blank" rel="noopener"><i><svg width="14" height="14" aria-hidden="true"><use href="#i-mui-ten"/></svg></i>Mở demo UX/UI</a></div>
+</div></section>
+
+<section class="moi-hoc"><div class="wide also"><span>Muốn tự làm được những video này?</span><a class="btn" href="./#khoa-hoc"><i><svg width="14" height="14" aria-hidden="true"><use href="#i-mui-ten"/></svg></i>Xem khóa học</a></div></section>
+</main>
+
+<dialog id="dlg" aria-labelledby="dT"><video id="dV" controls playsinline></video><div class="cap"><div><b id="dT"></b><p id="dP"></p></div><button id="dX" type="button">Đóng</button></div></dialog>
+</body>
+</html>
